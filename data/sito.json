@@ -48,5 +48,19 @@
     "le-ragioni-di-un-nuovo-inizio",
     "piano-di-governo-del-territorio-pgt-ecco-le-osservazioni-della-zona-6",
     "referendum-lettera-ad-un-amico"
-  ]
+  ],
+  "campagna": {
+    "_nota": "Fascia di campagna sotto l'apertura. Resta spenta finché attiva è no. Il simbolo va messo in assets/img/ solo dopo il via libera del partito all'uso.",
+    "attiva": "no",
+    "etichetta": "Comunali Milano 2027",
+    "titolo": "Candidato al Consiglio comunale di Milano",
+    "testo": "Con Forza Italia, da Segretario Generale di Rete Popolare.",
+    "lista": "Forza Italia",
+    "simbolo": "assets/img/simbolo-lista.png",
+    "riga_ruolo": "candidato con Forza Italia",
+    "bottone": {
+      "testo": "Come sostenermi",
+      "link": "#contatti"
+    }
+  }
 }

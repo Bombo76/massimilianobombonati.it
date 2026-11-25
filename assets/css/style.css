@@ -84,7 +84,7 @@ p{margin:0 0 1em}
 .hero{position:relative;overflow:hidden;background:var(--bord);color:#fff}
 .hero__arc{position:absolute;right:-12vw;top:-30%;width:min(78vw,920px);aspect-ratio:1;border-radius:50%;border:clamp(40px,7vw,96px) solid rgba(255,255,255,.055);pointer-events:none}
 .hero__arc::after{content:"";position:absolute;inset:18%;border-radius:50%;border:2px solid rgba(255,255,255,.08)}
-.hero__in{position:relative;padding:clamp(72px,11vw,140px) 0 clamp(56px,8vw,96px)}
+.hero__in{position:relative;padding-block:clamp(56px,8vw,104px) clamp(56px,7vw,88px)}
 .hero .eyebrow{color:var(--rose-2)}
 .display{font:700 clamp(52px,9.5vw,128px)/.94 var(--serif);margin:0;letter-spacing:-.02em}
 .display span{display:block}
@@ -97,6 +97,28 @@ p{margin:0 0 1em}
 .stats div{min-width:150px;max-width:220px}
 .stats dt{font:700 clamp(34px,4vw,46px)/1 var(--serif);color:#fff}
 .stats dd{margin:8px 0 0;font:500 12px/1.45 var(--sans);text-transform:uppercase;letter-spacing:.1em;color:var(--rose-2)}
+
+/* foto in apertura: ritaglio senza sfondo appoggiato al bordo inferiore */
+.hero__foto{position:absolute;top:clamp(36px,4vw,64px);right:max(0px,calc((100vw - var(--wrap))/2 - 30px));width:min(40vw,540px);z-index:1;pointer-events:none}
+.hero__foto img{width:100%;height:auto}
+.hero--foto .hero__in{z-index:2}
+.hero--foto .hero__lead,.hero--foto .hero__role{max-width:min(640px,50vw)}
+.hero--foto .stats{gap:22px 48px}
+@media (max-width:900px){
+  .hero__foto{position:relative;right:auto;display:block;width:min(56vw,240px);margin:28px 0 -56px clamp(18px,4vw,40px)}
+  .hero--foto .hero__lead,.hero--foto .hero__role,.hero--foto .stats{max-width:none}
+  .hero--foto .hero__in{padding-top:56px}
+}
+
+/* fascia di campagna */
+.camp{background:#fff;border-bottom:1px solid var(--line)}
+.camp__in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px 28px;align-items:center;padding-block:26px}
+.camp__sim{width:84px;height:84px;object-fit:contain}
+.camp__lista{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;border:2px dashed var(--line);font:600 11px/1.2 var(--sans);text-transform:uppercase;letter-spacing:.06em;text-align:center;color:var(--mute);padding:8px}
+.camp h2{font:700 clamp(22px,2.4vw,30px)/1.15 var(--serif);color:var(--bord);margin:0 0 4px}
+.camp p{margin:0}
+.camp .eyebrow{margin-bottom:6px}
+@media (max-width:700px){.camp__in{grid-template-columns:auto minmax(0,1fr)}.camp .btn{grid-column:1/-1;justify-self:start}}
 
 /* ---------- sezioni ---------- */
 .sec{padding:clamp(64px,9vw,112px) 0;background:var(--bg)}

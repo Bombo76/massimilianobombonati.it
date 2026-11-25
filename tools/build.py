@@ -266,14 +266,22 @@ def home(interventi, archivio):
     numeri = "".join(f"<div><dt>{e(n)}</dt><dd>{e(t)}</dd></div>" for n, t in a["numeri"])
     in_ev = next((i for i in interventi if i.get("evidenza", "").lower() == "si"), interventi[0] if interventi else None)
     altri = [i for i in interventi if i is not in_ev][:6]
-    hero = f"""<section class="hero">
+    foto = ""
+    if (ROOT / "assets/img/ritratto-hero.webp").exists():
+        foto = ('<picture class="hero__foto"><source srcset="/assets/img/ritratto-hero.webp" type="image/webp">'
+                '<img src="/assets/img/ritratto-hero.png" alt="Massimiliano Bombonati" width="720" height="720" fetchpriority="high"></picture>')
+    camp = SITO.get("campagna", {})
+    attiva = str(camp.get("attiva", "")).lower() in ("si", "true", "1")
+    ruolo = SITO["ruolo"] + (f" · {camp['riga_ruolo']}" if attiva and camp.get("riga_ruolo") else "")
+    hero = f"""<section class="hero{' hero--foto' if foto else ''}">
   <div class="hero__arc" aria-hidden="true"></div>
+  {foto}
   <div class="wrap hero__in">
     <p class="eyebrow">{e(a['eyebrow'])}</p>
     <h1 class="display"><span>Massimiliano</span><span class="r">Bombonati</span></h1>
     <span class="bar" aria-hidden="true"></span>
     <p class="hero__lead">{e(a['lead'])}</p>
-    <p class="hero__role">{e(SITO['ruolo'])}</p>
+    <p class="hero__role">{e(ruolo)}</p>
     <div class="hero__cta">
       <a class="btn btn--light" href="#interventi">Leggi gli interventi</a>
       <a class="btn btn--ghost" href="#video">Video e podcast</a>
@@ -312,7 +320,7 @@ def home(interventi, archivio):
 </section>"""
 
     foto = ROOT / "assets/img/ritratto.jpg"
-    img = '<img class="bio__foto" src="/assets/img/ritratto.jpg" alt="Massimiliano Bombonati" width="300" height="300" loading="lazy">' if foto.exists() else ""
+    img = '<img class="bio__foto" src="/assets/img/ritratto.jpg" alt="Massimiliano Bombonati durante un intervento pubblico" width="209" height="187" loading="lazy">' if foto.exists() else ""
     bio = "".join(f"<p>{t}</p>" for t in SITO["bio"])
     tappe = "".join(f'<li><span class="y">{e(t["anni"])}</span><span class="t">{e(t["titolo"])}</span></li>' for t in PERCORSO["tappe"])
     blocco_chi = f"""<section class="sec sec--alt" id="chi-sono">
@@ -386,7 +394,20 @@ def home(interventi, archivio):
   </div>
 </section>"""
 
-    corpo = hero + (evidenza(in_ev) if in_ev else "") + blocco_iv + fascia + blocco_media + blocco_chi + blocco_rp + blocco_arch
+    fascia_camp = ""
+    if attiva:
+        sim = camp.get("simbolo", "")
+        simbolo = (f'<img class="camp__sim" src="/{e(sim)}" alt="Simbolo di {e(camp.get("lista", ""))}" width="96" height="96">'
+                   if sim and (ROOT / sim).exists() else f'<span class="camp__lista">{e(camp.get("lista", ""))}</span>')
+        bott = camp.get("bottone") or {}
+        fascia_camp = f"""<section class="camp" aria-label="Candidatura">
+  <div class="wrap camp__in">
+    {simbolo}
+    <div class="camp__txt"><p class="eyebrow">{e(camp.get('etichetta', ''))}</p><h2>{e(camp.get('titolo', ''))}</h2><p>{e(camp.get('testo', ''))}</p></div>
+    {f'<a class="btn btn--bord" href="{e(bott["link"])}">{e(bott["testo"])}</a>' if bott.get('link') else ''}
+  </div>
+</section>"""
+    corpo = hero + fascia_camp + (evidenza(in_ev) if in_ev else "") + blocco_iv + fascia + blocco_media + blocco_chi + blocco_rp + blocco_arch
     ld = json.dumps({"@context": "https://schema.org", "@type": "Person", "name": SITO["nome"], "url": BASE + "/",
                      "jobTitle": "Segretario Generale di Rete Popolare",
                      "affiliation": {"@type": "Organization", "name": "Rete Popolare", "url": SITO["retepopolare"]},
