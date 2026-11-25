@@ -1,0 +1,4 @@
+_site/
+_anteprima/
+__pycache__/
+.DS_Store

@@ -1,0 +1,52 @@
+{
+  "_nota": "Impostazioni generali del sito. Si modifica solo il testo tra virgolette.",
+  "nome": "Massimiliano Bombonati",
+  "url": "https://www.massimilianobombonati.it",
+  "descrizione": "Massimiliano Bombonati, Segretario Generale di Rete Popolare. Interventi, video e archivio del blog 2005–2018.",
+  "ruolo": "Segretario Generale di Rete Popolare · Capo di Gabinetto del Sindaco di Magenta",
+  "social": {
+    "linkedin": "https://www.linkedin.com/in/bombonati/",
+    "instagram": "https://www.instagram.com/massimilianobombonati/",
+    "x": "https://x.com/Bombonati"
+  },
+  "retepopolare": "https://www.retepopolare.com",
+  "stoccata": {
+    "spotify": "https://open.spotify.com/show/2HVZRtvkB3N2memGruO5RQ",
+    "instagram": "https://www.instagram.com/la_stoccata/",
+    "whatsapp": "https://whatsapp.com/channel/0029Vb7QYMl35fM2tBXy8y3L"
+  },
+  "youtubeRP": "https://www.youtube.com/@Rete_Popolare",
+  "goatcounter": "",
+  "bio": [
+    "Sono nato a Milano nel 1976, vivo nel quartiere Lorenteggio con Simona e i nostri quattro figli. Laureato in discipline giuridiche, mi occupo di amministrazione pubblica dal 1999: sono stato capogruppo e vicepresidente del Consiglio di Zona 6 a Milano e, successivamente, ho maturato una ventennale esperienza come funzionario e dirigente di staff istituzionale in Regione Lombardia.",
+    "Dal 2022 sono Capo Gabinetto del Sindaco di Magenta, Luca Del Gobbo. Sono Segretario Generale di <a href=\"https://www.retepopolare.com\">Rete Popolare</a>, un'associazione fondata da persone che si riconoscono culturalmente nella tradizione del Popolarismo europeo e che concepiscono la politica come un ambito di educazione della libertà."
+  ],
+  "apertura": {
+    "eyebrow": "Milano · Magenta · Rete Popolare",
+    "lead": "Mi occupo di amministrazione pubblica dal 1999. Qui raccolgo i miei interventi, i video in cui intervengo e l'archivio del blog che ho tenuto dal 2005 al 2018.",
+    "numeri": [
+      [
+        "1999",
+        "Il primo mandato nel Consiglio di Zona 6"
+      ],
+      [
+        "2022",
+        "Capo di Gabinetto del Sindaco di Magenta"
+      ],
+      [
+        "2024",
+        "Socio fondatore e Segretario Generale di Rete Popolare"
+      ]
+    ]
+  },
+  "citazione": {
+    "testo": "Crediamo nella politica come luogo di educazione alla libertà.",
+    "fonte": "Rete Popolare"
+  },
+  "archivioScelti": [
+    "4-marzo-2018-perche-torno-in-pista",
+    "le-ragioni-di-un-nuovo-inizio",
+    "piano-di-governo-del-territorio-pgt-ecco-le-osservazioni-della-zona-6",
+    "referendum-lettera-ad-un-amico"
+  ]
+}

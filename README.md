@@ -1,0 +1,63 @@
+# massimilianobombonati.it — istruzioni
+
+Sito statico generato da uno script Python e pubblicato su GitHub Pages. Nessun database, nessun plugin, nessun cookie.
+A ogni modifica del ramo `main` GitHub rigenera e pubblica il sito da solo (`.github/workflows/pages.yml`).
+
+## Cosa c'è
+
+| Cartella / file | A cosa serve |
+|---|---|
+| `contenuti/interventi/` | **Gli interventi** (un file `.md` per intervento) |
+| `contenuti/archivio/` | I 128 post del blog 2005–2018 (un file `.html` per post, non si toccano) |
+| `data/sito.json` | Testi di apertura, «Chi sono», social, link a Rete Popolare e La Stoccata, post «da rileggere» |
+| `data/media.json` | **Video e puntate de La Stoccata** in cui compaio |
+| `data/percorso.json` | Le tappe della pagina Percorso |
+| `assets/` | Caratteri (Lora, Inter), stile, immagini, miniature dei video |
+| `tools/build.py` | Lo script che genera il sito in `_site/` |
+
+## Aggiungere un intervento
+
+1. Copiare un file in `contenuti/interventi/` e rinominarlo `AAAA-MM-GG-titolo.md`.
+2. Nell'intestazione tra le due righe `---` cambiare i campi:
+   - `titolo`, `sottotitolo`, `data` (AAAA-MM-GG), `slug` (l'indirizzo: `/slug/`)
+   - `tipo`: Articolo, Lettera, Intervista, Ricordo…
+   - `fonte` e `link`: dove è uscito (vuoti se è solo sul sito)
+   - `firma`: «Nome Cognome, qualifica»; con due firme separarle con ` · `
+   - `sintesi`: due righe per la scheda; `citazione`: la frase del riquadro bordeaux in apertura
+   - `evidenza: si` lo mette in apertura (vince il più recente con `si`)
+   - `pubblica: no` lo tiene nascosto
+3. Sotto l'intestazione il testo, in Markdown: `## Titoletto`, `*corsivo*`, `> citazione`.
+
+Il pezzo «Vivissimi» (con Deborah Giovanati) è già pronto con `pubblica: no`: per metterlo online basta scrivere `pubblica: si` e, se esce su un giornale, compilare `fonte` e `link`.
+
+## Aggiungere un video o una puntata
+
+In `data/media.json`: per YouTube l'`id` è la parte dopo `watch?v=` (miniatura facoltativa in `assets/video/<id>.jpg`, 480×270); per Spotify l'`id` è la parte dopo `/episode/`. I video si caricano da YouTube in modalità senza cookie solo quando si preme «play».
+
+## Foto
+
+Se si mette una foto quadrata in `assets/img/ritratto.jpg`, compare da sola nel riquadro «Chi sono».
+
+## Provare il sito sul computer
+
+```
+pip install markdown
+python3 tools/build.py
+cd _site && python3 -m http.server 8000     # poi aprire http://localhost:8000
+```
+
+## Vecchi indirizzi
+
+Gli indirizzi dei post del vecchio sito WordPress restano uguali (`/titolo-del-post/`). `/category/interventi/`, `/category/archivio_storico/`, `/chi-sono/` e `/feed/` rimandano alle nuove pagine.
+
+## Dominio
+
+`CNAME` contiene `www.massimilianobombonati.it`. Nel pannello DNS di Aruba servono:
+- `www` → record CNAME verso `<utente>.github.io`
+- dominio nudo → record A verso 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153
+
+I record MX della posta non si toccano.
+
+## Statistiche (facoltative)
+
+Per contare le visite senza cookie come su retepopolare.com: creare un sito su GoatCounter e scriverne il nome in `goatcounter` dentro `data/sito.json`.
