@@ -135,7 +135,7 @@ def pagina(titolo, corpo, *, percorso, descrizione=None, home=False, attuale=Non
 <a class="skip" href="#main">Vai al contenuto</a>
 <header class="top">
   <div class="wrap top__in">
-    <a class="brand" href="/" aria-label="{e(SITO['nome'])}, torna alla prima pagina"><b>Massimiliano</b> <i>Bombonati</i></a>
+    <a class="brand" href="/" aria-label="{e(SITO['nome'])}, torna alla prima pagina"><span class="n">Massimiliano</span> <b>Bombonati</b></a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Apri il menu"><span></span><span></span><span></span></button>
     <nav id="nav" class="nav" aria-label="Sezioni">{''.join(voci)}</nav>
   </div>
@@ -277,7 +277,7 @@ def home(interventi, archivio):
   {foto}
   <div class="wrap hero__in">
     <p class="eyebrow">{e(a['eyebrow'])}</p>
-    <h1 class="display"><span>Massimiliano</span><span class="r">Bombonati</span></h1>
+    <h1 class="display"><span class="n">Massimiliano</span><span class="c">Bombonati</span></h1>
     <span class="bar" aria-hidden="true"></span>
     <p class="hero__lead">{e(a['lead'])}</p>
     <p class="hero__role">{e(ruolo)}</p>

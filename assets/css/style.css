@@ -60,8 +60,8 @@ p{margin:0 0 1em}
 /* ---------- testata ---------- */
 .top{position:sticky;top:0;z-index:50;background:rgba(245,245,245,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .top__in{display:flex;align-items:center;justify-content:space-between;height:72px}
-.brand{text-decoration:none;color:var(--bord);font:700 21px/1 var(--serif);letter-spacing:-.01em;white-space:nowrap}
-.brand i{font-weight:400}
+.brand{text-decoration:none;color:var(--bord);font:400 19px/1 var(--serif);white-space:nowrap}
+.brand b{font-weight:700;font-size:23px;letter-spacing:-.01em}
 .nav{display:flex;align-items:center;gap:24px}
 .nav a{text-decoration:none;font:500 15px var(--sans);color:var(--ink)}
 .nav a:not(.btn):hover,.nav a[aria-current]{color:var(--bord)}
@@ -85,9 +85,10 @@ p{margin:0 0 1em}
 .hero__arc::after{content:"";position:absolute;inset:18%;border-radius:50%;border:2px solid rgba(255,255,255,.08)}
 .hero__in{position:relative;padding-block:clamp(56px,8vw,104px) clamp(56px,7vw,88px)}
 .hero .eyebrow{color:var(--rose-2)}
-.display{font:700 clamp(52px,9.5vw,128px)/.94 var(--serif);margin:0;letter-spacing:-.02em}
+.display{margin:0;font-family:var(--serif)}
 .display span{display:block}
-.display .r{color:var(--rose);font-weight:400;font-style:italic}
+.display .n{font:400 clamp(26px,3.4vw,44px)/1.1 var(--serif);color:var(--rose);letter-spacing:.01em;margin-bottom:.12em}
+.display .c{font:700 clamp(60px,10.5vw,140px)/.92 var(--serif);color:#fff;letter-spacing:-.025em}
 .hero .bar{background:#fff}
 .hero__lead{font-size:clamp(19px,2vw,23px);line-height:1.5;max-width:720px;color:rgba(255,255,255,.9);margin:0}
 .hero__role{font:500 15px/1.5 var(--sans);letter-spacing:.04em;color:var(--rose-2);margin:18px 0 0}
@@ -288,5 +289,3 @@ a.q:hover,.q--link:hover{transform:translateY(-3px);box-shadow:var(--scaglia-h)}
 @media (max-width:860px){.foot__in{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:520px){.bio__foto{width:108px;margin-left:16px}}
 /* compatibilità con la vecchia testata */
-.brand span{font-weight:700}.brand span::after{content:" "}.brand b{font-weight:400;font-style:italic}
-.brand>b:first-child{font-weight:700;font-style:normal}
