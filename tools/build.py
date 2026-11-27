@@ -327,7 +327,7 @@ def home(interventi, archivio):
     <p class="yt-note" style="margin-top:14px">I video si caricano da YouTube (modalità senza cookie) solo dopo aver premuto «play».</p>
     <div class="subhead"><h3>La Stoccata</h3>
       <a class="btn btn--bord btn--sm" href="{e(SITO['stoccata']['spotify'])}" target="_blank" rel="noopener">{icona('spotify')}Ascolta su Spotify</a></div>
-    <p class="sub-note">Sono tra le voci de La Stoccata, il podcast di Rete Popolare: commento politico in diretta, tre mattine a settimana.</p>
+    <p class="sub-note">Sono co-host de La Stoccata, il podcast di Rete Popolare: <em>libere riflessioni irriverenti su spinosa attualità politica</em>.</p>
     {f'<div class="grid" style="margin-top:28px">{puntate}</div>' if puntate else ''}
   </div>
 </section>"""
@@ -373,7 +373,7 @@ def home(interventi, archivio):
         <div>
           <p class="eyebrow">Il podcast</p>
           <h3>La Stoccata</h3>
-          <p>Il podcast di Rete Popolare in diretta su Clubhouse: quindici minuti di libere riflessioni irriverenti sui temi più spinosi dell'attualità politica. Ne sono una delle voci.</p>
+          <p><em>Libere riflessioni irriverenti su spinosa attualità politica.</em> Il podcast di Rete Popolare, in diretta su Clubhouse e poi su Spotify. Ne sono co-host.</p>
           <div class="row-btn">
             <a class="btn btn--bord btn--sm" href="{e(st['spotify'])}" target="_blank" rel="noopener">{icona('spotify')}Spotify</a>
             <a class="btn btn--line btn--sm" href="{e(st['instagram'])}" target="_blank" rel="noopener">{icona('instagram')}@la_stoccata</a>
