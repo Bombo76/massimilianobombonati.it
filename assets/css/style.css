@@ -1,7 +1,8 @@
 /* Massimiliano Bombonati — foglio di stile
    Impianto ripreso dal sito di Rete Popolare (apertura piena, sezioni alternate,
    titoli grandi con barra, schede in griglia), con l'identità del sito personale:
-   Lora per titoli e testo, Inter per etichette e bottoni, bordeaux #6B2C2C,
+   Lora per titoli e testo, Inter per etichette e bottoni, bordeaux #6B2C2C
+   (tema in uso: «blu», in fondo al file),
    fondo #F5F5F5, testo #2C2C2A, schede «a scaglia» (stesso fondo della pagina,
    ombra 10px 10px 5px 7px, angoli 16px). */
 :root{
