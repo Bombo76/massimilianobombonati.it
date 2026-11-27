@@ -2,7 +2,7 @@
   "_nota": "Impostazioni generali del sito. Si modifica solo il testo tra virgolette.",
   "nome": "Massimiliano Bombonati",
   "url": "https://www.massimilianobombonati.it",
-  "descrizione": "Massimiliano Bombonati, Segretario Generale di Rete Popolare. Interventi, video e archivio del blog 2005–2018.",
+  "descrizione": "Massimiliano Bombonati, Segretario Generale di Rete Popolare. Interventi, video e archivio del blog 2005–2011.",
   "ruolo": "Segretario Generale di Rete Popolare · Capo di Gabinetto del Sindaco di Magenta",
   "social": {
     "linkedin": "https://www.linkedin.com/in/bombonati/",
@@ -23,7 +23,7 @@
   ],
   "apertura": {
     "eyebrow": "Milano · Magenta · Rete Popolare",
-    "lead": "Mi occupo di amministrazione pubblica dal 1999. Qui raccolgo i miei interventi, i video e l'archivio del blog che ho tenuto dal 2005 al 2018.",
+    "lead": "Mi occupo di amministrazione pubblica dal 1999. Qui raccolgo i miei interventi, i video e l'archivio del blog degli anni in Consiglio di Zona.",
     "numeri": [
       [
         "1999",
@@ -47,12 +47,6 @@
     "testo": "Crediamo nella politica come luogo di educazione alla libertà.",
     "fonte": "Rete Popolare"
   },
-  "archivioScelti": [
-    "4-marzo-2018-perche-torno-in-pista",
-    "le-ragioni-di-un-nuovo-inizio",
-    "piano-di-governo-del-territorio-pgt-ecco-le-osservazioni-della-zona-6",
-    "referendum-lettera-ad-un-amico"
-  ],
   "campagna": {
     "_nota": "Fascia di campagna sotto l'apertura. Resta spenta finché attiva è no. Il simbolo va messo in assets/img/ solo dopo il via libera del partito all'uso.",
     "attiva": "no",
@@ -66,5 +60,7 @@
       "testo": "Come sostenermi",
       "link": "#contatti"
     }
-  }
+  },
+  "archivioSottotitolo": "Il blog degli anni in Consiglio di Zona 6.",
+  "archivioNota": "Tra il 2005 e il 2011, negli anni in Consiglio di Zona 6, ho tenuto un blog. Lo conservo qui come l'ho scritto allora, corretto solo nei refusi: il racconto di un lavoro sul territorio e di quello che pensavo in quegli anni."
 }

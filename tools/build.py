@@ -94,7 +94,7 @@ NAV = [("chi-sono", "Chi sono"), ("interventi", "Interventi"), ("video", "Video 
        ("rete-popolare", "Rete Popolare"), ("archivio", "Archivio")]
 
 
-def pagina(titolo, corpo, *, percorso, descrizione=None, home=False, attuale=None, og_tipo="website", extra_head=""):
+def pagina(titolo, corpo, *, percorso, descrizione=None, home=False, attuale=None, og_tipo="website", extra_head="", indicizza=True):
     canon = BASE + percorso
     desc = descrizione or SITO["descrizione"]
     pre = "" if home else "/"
@@ -116,7 +116,7 @@ def pagina(titolo, corpo, *, percorso, descrizione=None, home=False, attuale=Non
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(tit)}</title>
 <meta name="description" content="{e(desc)}">
-<link rel="canonical" href="{e(canon)}">
+<link rel="canonical" href="{e(canon)}">{"" if indicizza else chr(10) + '<meta name="robots" content="noindex, follow">'}
 <meta property="og:type" content="{og_tipo}">
 <meta property="og:title" content="{e(titolo)}">
 <meta property="og:description" content="{e(desc)}">
@@ -163,7 +163,7 @@ def piede(pre):
       <a href="{pre}#video">Video e podcast</a>
       <a href="{pre}#chi-sono">Chi sono</a>
       <a href="/percorso/">Percorso</a>
-      <a href="/archivio/">Archivio 2005–2018</a>
+      <a href="/archivio/">Archivio 2005–2011</a>
       <a href="{pre}#rete-popolare">Rete Popolare</a>
       <a href="{e(SITO['stoccata']['spotify'])}" target="_blank" rel="noopener">La Stoccata</a>
       <a href="/feed.xml">Feed RSS</a>
@@ -463,7 +463,7 @@ def pagina_post(p, prec, succ):
     corpo = phero(f"Archivio del blog · {data_it(p['data'])}", p["titolo"]) + f"""
 <div class="wrap page"><div class="read">
   <article class="q art">
-    <p class="archnote">Questo testo è stato pubblicato {il_data(p['data'])} sul mio blog personale ed è conservato com'era. Alcune immagini e alcuni allegati di allora non sono più disponibili.</p>
+    <p class="archnote">Dal blog degli anni in Consiglio di Zona 6, pubblicato {il_data(p['data'])}. Alcune immagini e alcuni allegati di allora non sono più disponibili.</p>
     {p['html']}
     <div class="tags">{tags}</div>
   </article>
@@ -473,7 +473,7 @@ def pagina_post(p, prec, succ):
     testo = re.sub(r"<[^>]+>", " ", p["html"])
     testo = re.sub(r"\s+", " ", html.unescape(testo)).strip()
     desc = (testo[:155].rsplit(" ", 1)[0] + "…") if len(testo) > 155 else testo
-    return pagina(p["titolo"], corpo, percorso=p["url"], descrizione=desc, attuale="archivio", og_tipo="article")
+    return pagina(p["titolo"], corpo, percorso=p["url"], descrizione=desc, attuale="archivio", og_tipo="article", indicizza=False)
 
 
 def pagina_interventi(interventi):
@@ -507,9 +507,9 @@ def pagina_archivio(archivio):
             for p in sorted(anni[anno], key=lambda x: x["data"], reverse=True))
         n = len(anni[anno])
         blocchi += f'<section class="q yr" data-anno="{anno}"><h2>{anno} <small>{n} {"post" if n == 1 else "post"}</small></h2><ul>{righe}</ul></section>'
-    corpo = phero(f"Il blog {min(anni)}–{max(anni)}", "Archivio storico",
-                  f"{len(archivio)} scritti dal mio vecchio blog, conservati così com'erano: la Zona 6, la Regione, la politica di quegli anni.") + f"""
+    corpo = phero(f"Il blog {min(anni)}–{max(anni)}", "Archivio storico", SITO.get("archivioSottotitolo", "")) + f"""
 <div class="wrap page"><div class="read" style="max-width:900px">
+  <div class="q art" style="margin-bottom:26px"><p style="margin:0">{SITO.get("archivioNota", "")}</p></div>
   <div class="q" style="padding:20px 22px;margin-bottom:26px">
     <div class="filters"><div class="chips" role="group" aria-label="Filtra per tema">{chips}</div>
     <input class="search" type="search" placeholder="Cerca nei titoli…" aria-label="Cerca nei titoli"></div>
@@ -518,8 +518,8 @@ def pagina_archivio(archivio):
   <div id="arch">{blocchi}</div>
   <p class="q empty" id="archEmpty" hidden>Nessun post corrisponde alla ricerca.</p>
 </div></div>"""
-    return pagina("Archivio storico", corpo, percorso="/archivio/", attuale="archivio",
-                  descrizione=f"Il blog di Massimiliano Bombonati dal {min(anni)} al {max(anni)}: {len(archivio)} scritti su Milano, la Zona 6, la Regione e la politica.")
+    return pagina("Archivio storico", corpo, percorso="/archivio/", attuale="archivio", indicizza=False,
+                  descrizione=f"Il blog di Massimiliano Bombonati negli anni del Consiglio di Zona 6, dal {min(anni)} al {max(anni)}.")
 
 
 def rinvio(dest):
@@ -588,7 +588,7 @@ def main():
 <div class="row-btn"><a class="btn btn--bord" href="/">Prima pagina</a><a class="btn btn--line" href="/archivio/">Archivio</a></div></div></div></div>"""
     (OUT / "404.html").write_text(pagina("Pagina non trovata", corpo404, percorso="/404.html"), encoding="utf-8")
     (OUT / "feed.xml").write_text(feed(interventi), encoding="utf-8")
-    urls = ["/", "/interventi/", "/percorso/", "/archivio/"] + [x["url"] for x in interventi + archivio]
+    urls = ["/", "/interventi/", "/percorso/"] + [x["url"] for x in interventi]
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                                      + "".join(f"<url><loc>{BASE}{u}</loc></url>" for u in urls) + "</urlset>\n", encoding="utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")

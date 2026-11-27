@@ -8,7 +8,8 @@ A ogni modifica del ramo `main` GitHub rigenera e pubblica il sito da solo (`.gi
 | Cartella / file | A cosa serve |
 |---|---|
 | `contenuti/interventi/` | **Gli interventi** (un file `.md` per intervento) |
-| `contenuti/archivio/` | I 128 post del blog 2005–2018 (un file `.html` per post, non si toccano) |
+| `contenuti/archivio/` | Gli 84 post del blog negli anni del Consiglio di Zona 6, 2005–2011 (fuori da Google: noindex) |
+| `contenuti/archivio-ritirati/` | I 44 post non pubblicati (dopo maggio 2011, avvisi, testi di altri): per rimetterne uno basta spostarlo in `archivio/` |
 | `data/sito.json` | Testi di apertura, «Chi sono», social, link a Rete Popolare e La Stoccata, post «da rileggere» |
 | `data/media.json` | **Video e puntate de La Stoccata** in cui compaio |
 | `data/percorso.json` | Le tappe della pagina Percorso |
