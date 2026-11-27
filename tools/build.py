@@ -135,7 +135,7 @@ def pagina(titolo, corpo, *, percorso, descrizione=None, home=False, attuale=Non
 <a class="skip" href="#main">Vai al contenuto</a>
 <header class="top">
   <div class="wrap top__in">
-    <a class="brand" href="/" aria-label="{e(SITO['nome'])}, torna alla prima pagina"><span>Massimiliano</span><b>Bombonati</b></a>
+    <a class="brand" href="/" aria-label="{e(SITO['nome'])}, torna alla prima pagina"><b>Massimiliano</b> <i>Bombonati</i></a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Apri il menu"><span></span><span></span><span></span></button>
     <nav id="nav" class="nav" aria-label="Sezioni">{''.join(voci)}</nav>
   </div>
@@ -274,7 +274,6 @@ def home(interventi, archivio):
     attiva = str(camp.get("attiva", "")).lower() in ("si", "true", "1")
     ruolo = SITO["ruolo"] + (f" · {camp['riga_ruolo']}" if attiva and camp.get("riga_ruolo") else "")
     hero = f"""<section class="hero{' hero--foto' if foto else ''}">
-  <div class="hero__arc" aria-hidden="true"></div>
   {foto}
   <div class="wrap hero__in">
     <p class="eyebrow">{e(a['eyebrow'])}</p>
@@ -285,7 +284,6 @@ def home(interventi, archivio):
     <div class="hero__cta">
       <a class="btn btn--light" href="#interventi">Leggi gli interventi</a>
       <a class="btn btn--ghost" href="#video">Video e podcast</a>
-      <a class="btn btn--ghost" href="/archivio/">L'archivio 2005–2018</a>
     </div>
     <dl class="stats">{numeri}</dl>
   </div>
@@ -296,7 +294,7 @@ def home(interventi, archivio):
     <div class="head"><div><p class="eyebrow">Gli interventi</p><h2 class="title title--xl">Interventi</h2></div>
     <a class="btn btn--line" href="/interventi/">Tutti gli interventi</a></div>
     <span class="bar" aria-hidden="true"></span>
-    <p class="lead narrow">Articoli, lettere e prese di posizione: i testi integrali, con il rimando al giornale che li ha pubblicati.</p>
+    <p class="lead narrow">Articoli, lettere e prese di posizione.</p>
     <div class="grid grid--fit">{''.join(scheda_intervento(i) for i in altri)}</div>
   </div>
 </section>""" if altri else ""
@@ -313,9 +311,9 @@ def home(interventi, archivio):
     <span class="bar" aria-hidden="true"></span>
     <div class="grid grid--2">{video}</div>
     <p class="yt-note" style="margin-top:14px">Il video si carica da YouTube (modalità senza cookie) solo dopo aver premuto «play».</p>
-    <div class="subhead"><h3>Le mie puntate de La Stoccata</h3>
+    {f"""<div class="subhead"><h3>La Stoccata</h3>
       <a class="btn btn--bord btn--sm" href="{e(SITO['stoccata']['spotify'])}" target="_blank" rel="noopener">{icona('spotify')}Tutte le puntate</a></div>
-    <div class="eps">{puntate}</div>
+    <div class="eps">{puntate}</div>""" if puntate else ''}
   </div>
 </section>"""
 
@@ -360,7 +358,7 @@ def home(interventi, archivio):
         <div>
           <p class="eyebrow">Il podcast</p>
           <h3>La Stoccata</h3>
-          <p>Il podcast di Rete Popolare in diretta su Clubhouse: quindici minuti di libere riflessioni irriverenti sui temi più spinosi dell'attualità politica. La conduzione è a rotazione e ogni tanto tocca a me.</p>
+          <p>Il podcast di Rete Popolare in diretta su Clubhouse: quindici minuti di libere riflessioni irriverenti sui temi più spinosi dell'attualità politica.</p>
           <div class="row-btn">
             <a class="btn btn--bord btn--sm" href="{e(st['spotify'])}" target="_blank" rel="noopener">{icona('spotify')}Spotify</a>
             <a class="btn btn--line btn--sm" href="{e(st['instagram'])}" target="_blank" rel="noopener">{icona('instagram')}@la_stoccata</a>
@@ -407,7 +405,7 @@ def home(interventi, archivio):
     {f'<a class="btn btn--bord" href="{e(bott["link"])}">{e(bott["testo"])}</a>' if bott.get('link') else ''}
   </div>
 </section>"""
-    corpo = hero + fascia_camp + (evidenza(in_ev) if in_ev else "") + blocco_iv + fascia + blocco_media + blocco_chi + blocco_rp + blocco_arch
+    corpo = hero + fascia_camp + (evidenza(in_ev) if in_ev else "") + blocco_iv + fascia + blocco_media + blocco_chi + blocco_rp
     ld = json.dumps({"@context": "https://schema.org", "@type": "Person", "name": SITO["nome"], "url": BASE + "/",
                      "jobTitle": "Segretario Generale di Rete Popolare",
                      "affiliation": {"@type": "Organization", "name": "Rete Popolare", "url": SITO["retepopolare"]},
@@ -423,7 +421,6 @@ def slug_cat(c):
 # ---------------------------------------------------------------- pagine interne
 def phero(eyebrow, titolo, sotto=""):
     return f"""<section class="phero">
-  <div class="hero__arc" aria-hidden="true"></div>
   <div class="wrap"><div class="phero__in">
     <p class="eyebrow">{eyebrow}</p>
     <h1>{e(titolo)}</h1>
@@ -480,7 +477,7 @@ def pagina_post(p, prec, succ):
 
 
 def pagina_interventi(interventi):
-    corpo = phero("Gli interventi", "Interventi", "Articoli, lettere e prese di posizione, con il rimando al giornale che li ha pubblicati.") + f"""
+    corpo = phero("Gli interventi", "Interventi", "Articoli, lettere e prese di posizione.") + f"""
 <div class="wrap page"><div class="grid" style="margin-top:0">{''.join(scheda_intervento(i, 'h2') for i in interventi)}</div></div>"""
     return pagina("Interventi", corpo, percorso="/interventi/", attuale="interventi")
 

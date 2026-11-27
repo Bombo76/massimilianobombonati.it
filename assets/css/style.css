@@ -60,9 +60,8 @@ p{margin:0 0 1em}
 /* ---------- testata ---------- */
 .top{position:sticky;top:0;z-index:50;background:rgba(245,245,245,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .top__in{display:flex;align-items:center;justify-content:space-between;height:72px}
-.brand{display:flex;flex-direction:column;text-decoration:none;color:var(--bord);line-height:1}
-.brand b{font:700 19px/1 var(--serif);letter-spacing:.02em;text-transform:uppercase}
-.brand span{font:400 19px/1.05 var(--serif);letter-spacing:.02em;text-transform:uppercase}
+.brand{text-decoration:none;color:var(--bord);font:700 21px/1 var(--serif);letter-spacing:-.01em;white-space:nowrap}
+.brand i{font-weight:400}
 .nav{display:flex;align-items:center;gap:24px}
 .nav a{text-decoration:none;font:500 15px var(--sans);color:var(--ink)}
 .nav a:not(.btn):hover,.nav a[aria-current]{color:var(--bord)}
@@ -82,7 +81,7 @@ p{margin:0 0 1em}
 
 /* ---------- apertura ---------- */
 .hero{position:relative;overflow:hidden;background:var(--bord);color:#fff}
-.hero__arc{position:absolute;right:-12vw;top:-30%;width:min(78vw,920px);aspect-ratio:1;border-radius:50%;border:clamp(40px,7vw,96px) solid rgba(255,255,255,.055);pointer-events:none}
+.hero__arc{display:none;position:absolute;right:-12vw;top:-30%;width:min(78vw,920px);aspect-ratio:1;border-radius:50%;border:clamp(40px,7vw,96px) solid rgba(255,255,255,.055);pointer-events:none}
 .hero__arc::after{content:"";position:absolute;inset:18%;border-radius:50%;border:2px solid rgba(255,255,255,.08)}
 .hero__in{position:relative;padding-block:clamp(56px,8vw,104px) clamp(56px,7vw,88px)}
 .hero .eyebrow{color:var(--rose-2)}
@@ -105,7 +104,7 @@ p{margin:0 0 1em}
 .hero--foto .hero__lead,.hero--foto .hero__role{max-width:min(640px,50vw)}
 .hero--foto .stats{gap:22px 48px}
 @media (max-width:900px){
-  .hero__foto{position:relative;right:auto;display:block;width:min(56vw,240px);margin:28px 0 -56px clamp(18px,4vw,40px)}
+  .hero__foto{position:relative;right:auto;top:auto;display:block;width:min(64vw,260px);margin:24px auto -28px}
   .hero--foto .hero__lead,.hero--foto .hero__role,.hero--foto .stats{max-width:none}
   .hero--foto .hero__in{padding-top:56px}
 }
@@ -187,7 +186,7 @@ a.q:hover,.q--link:hover{transform:translateY(-3px);box-shadow:var(--scaglia-h)}
 .split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start;margin-top:36px}
 @media (max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
 .bio p{font-size:18px}
-.bio__foto{float:right;width:150px;margin:4px 0 14px 22px;border-radius:12px}
+.bio__foto{float:right;width:150px;height:auto;margin:4px 0 14px 22px;border-radius:12px}
 .tl{list-style:none;margin:0;padding:0}
 .tl li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
 .tl li:last-child{border-bottom:0}
@@ -220,7 +219,7 @@ a.q:hover,.q--link:hover{transform:translateY(-3px);box-shadow:var(--scaglia-h)}
 
 /* ---------- pagine interne ---------- */
 .phero{background:var(--bord);color:#fff;position:relative;overflow:hidden}
-.phero .hero__arc{right:-22vw;top:-60%;width:min(70vw,760px)}
+.phero .hero__arc{display:none;right:-22vw;top:-60%;width:min(70vw,760px)}
 .phero__in{position:relative;padding:clamp(48px,7vw,88px) 0 clamp(96px,11vw,140px);max-width:900px}
 .phero .eyebrow{color:var(--rose-2)}
 .phero h1{font:700 clamp(38px,5.6vw,68px)/1.04 var(--serif);margin:0;letter-spacing:-.01em}
@@ -287,3 +286,7 @@ a.q:hover,.q--link:hover{transform:translateY(-3px);box-shadow:var(--scaglia-h)}
 .foot .social a:hover{background:var(--bord)}
 .foot__sign{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);font-size:13px;color:rgba(255,255,255,.6)}
 @media (max-width:860px){.foot__in{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.bio__foto{width:108px;margin-left:16px}}
+/* compatibilità con la vecchia testata */
+.brand span{font-weight:700}.brand span::after{content:" "}.brand b{font-weight:400;font-style:italic}
+.brand>b:first-child{font-weight:700;font-style:normal}

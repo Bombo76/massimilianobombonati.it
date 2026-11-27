@@ -1,17 +1,70 @@
 {
-  "_nota": "Video e puntate in cui compare Massimiliano Bombonati. In alto i più recenti. Video YouTube: id = la parte dopo watch?v= ; miniatura facoltativa in assets/video/<id>.jpg. Puntate Spotify: id = la parte dopo /episode/.",
+  "_nota": "Video e puntate in cui compare Massimiliano Bombonati. In alto i più recenti. Video YouTube: id = la parte dopo watch?v= ; miniatura facoltativa in assets/video/<id>.jpg. Puntate de La Stoccata: si mettono qui solo quelle da mettere in evidenza (id = la parte dopo /episode/ su Spotify); se la lista è vuota la sezione non compare.",
   "video": [
-    { "id": "PyXTLDoXdtA", "data": "2026-11-24", "titolo": "Abbiamo ancora qualcosa da dirvi?", "nota": "Dialogo sui fatti di Milano del 17 ottobre con Franco Nembrini e Carlo Carabelli. Modera Massimiliano Bombonati.", "luogo": "Milano · Spazio Magnete" },
-    { "id": "iBYN7xkU7oU", "data": "2026-03-13", "titolo": "La Stoccata XL — Speciale referendum, con il prof. Nicolò Zanon", "nota": "Puntata speciale sul referendum costituzionale, con il team de La Stoccata.", "luogo": "Diretta YouTube" }
+    {
+      "id": "PyXTLDoXdtA",
+      "data": "2026-11-24",
+      "titolo": "Abbiamo ancora qualcosa da dirvi?",
+      "nota": "Dialogo sui fatti di Milano del 17 ottobre con Franco Nembrini e Carlo Carabelli. Modera Massimiliano Bombonati.",
+      "luogo": "Milano · Spazio Magnete"
+    },
+    {
+      "id": "iBYN7xkU7oU",
+      "data": "2026-03-13",
+      "titolo": "La Stoccata XL — Speciale referendum, con il prof. Nicolò Zanon",
+      "nota": "Puntata speciale sul referendum costituzionale, con il team de La Stoccata.",
+      "luogo": "Diretta YouTube"
+    }
   ],
-  "podcast": [
-    { "id": "3spYJep4veUHmzP4lInmGS", "data": "2026-09", "titolo": "La nuova Legge elettorale", "puntata": "St. 4 · Ep. 3" },
-    { "id": "2xiAX6H4L78TWWWUQChc1J", "data": "2026-10", "titolo": "La crisi politica in Spagna", "puntata": "St. 4 · Ep. 11" },
-    { "id": "2MjZwFEqfCXC7GAqbHoBsD", "data": "2026-10", "titolo": "Caos in Francia", "puntata": "St. 4 · Ep. 10" },
-    { "id": "6MDPp3sbUG9sOoszLxqikv", "data": "2026-10", "titolo": "Le suppletive in Calabria", "puntata": "St. 4 · Ep. 9" },
-    { "id": "19TWV0yvg0tS6KmWIXQg2H", "data": "2026-09", "titolo": "Lo scenario politico tedesco, con Rodolfo Casadei", "puntata": "St. 4 · Ep. 5" },
-    { "id": "60E61DkgpC0b8HgKxfmEPI", "data": "2026-09", "titolo": "Pontida", "puntata": "St. 4 · Ep. 4" },
-    { "id": "2IlKWapAgRSjpLdwuDzkLe", "data": "2026-09", "titolo": "La libertà e il limite — Fine vita, con Deborah Giovanati e Valentina Castaldini", "puntata": "St. 4 · Ep. 2" },
-    { "id": "7srRGcM3fP4T61HtosAvrf", "data": "2026-09", "titolo": "Quarta stagione: si torna in classe", "puntata": "St. 4 · Ep. 1" }
-  ]
+  "podcast_archivio": [
+    {
+      "id": "3spYJep4veUHmzP4lInmGS",
+      "data": "2026-09",
+      "titolo": "La nuova Legge elettorale",
+      "puntata": "St. 4 · Ep. 3"
+    },
+    {
+      "id": "2xiAX6H4L78TWWWUQChc1J",
+      "data": "2026-10",
+      "titolo": "La crisi politica in Spagna",
+      "puntata": "St. 4 · Ep. 11"
+    },
+    {
+      "id": "2MjZwFEqfCXC7GAqbHoBsD",
+      "data": "2026-10",
+      "titolo": "Caos in Francia",
+      "puntata": "St. 4 · Ep. 10"
+    },
+    {
+      "id": "6MDPp3sbUG9sOoszLxqikv",
+      "data": "2026-10",
+      "titolo": "Le suppletive in Calabria",
+      "puntata": "St. 4 · Ep. 9"
+    },
+    {
+      "id": "19TWV0yvg0tS6KmWIXQg2H",
+      "data": "2026-09",
+      "titolo": "Lo scenario politico tedesco, con Rodolfo Casadei",
+      "puntata": "St. 4 · Ep. 5"
+    },
+    {
+      "id": "60E61DkgpC0b8HgKxfmEPI",
+      "data": "2026-09",
+      "titolo": "Pontida",
+      "puntata": "St. 4 · Ep. 4"
+    },
+    {
+      "id": "2IlKWapAgRSjpLdwuDzkLe",
+      "data": "2026-09",
+      "titolo": "La libertà e il limite — Fine vita, con Deborah Giovanati e Valentina Castaldini",
+      "puntata": "St. 4 · Ep. 2"
+    },
+    {
+      "id": "7srRGcM3fP4T61HtosAvrf",
+      "data": "2026-09",
+      "titolo": "Quarta stagione: si torna in classe",
+      "puntata": "St. 4 · Ep. 1"
+    }
+  ],
+  "podcast": []
 }
