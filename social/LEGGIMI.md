@@ -34,4 +34,4 @@ Segretario Generale di Rete Popolare | Capo di Gabinetto del Sindaco di Magenta 
 
 ## In campagna
 
-Quando il partito dà il via libera, la riga «candidato con Forza Italia» si aggiunge in coda alle biografie (c'è spazio ovunque tranne che su Facebook, dove va tolto «Milano»).
+Quando il partito dà il via libera, «Candidato con Forza Italia» si aggiunge in coda alle biografie di Instagram, X e LinkedIn (lo spazio c'è). Su Facebook non ci sta: la presentazione diventa «Segretario Generale di Rete Popolare. Candidato con Forza Italia a Milano.» (74/101).
