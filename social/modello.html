@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8">
+<!-- Grafiche per i profili social. Si rigenerano con  python3 social/genera.py  -->
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<style>
+:root{--blu:#22396F;--blu2:#2C4A8C;--azz:#1E88D9;--chiaro:#D6E6F7;--chiaro2:#A8C8EC}
+body{margin:0;background:#888;font-family:'Lora',Georgia,serif}
+.g{position:relative;overflow:hidden;color:#fff;background:var(--blu);margin:0 0 40px}
+.g::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 70% 40%,rgba(255,255,255,.07),transparent 60%)}
+.txt{position:absolute;z-index:2}
+.u{font:600 var(--fu,20px) 'Inter',sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--chiaro2)}
+.n{font-size:var(--fn,44px);color:var(--chiaro);line-height:1;margin-top:.55em}
+.c{font-weight:700;font-size:var(--fc,120px);line-height:1;letter-spacing:-.01em;margin-top:.06em}
+.b{width:var(--bw,110px);height:var(--bh,7px);border-radius:4px;background:var(--azz);margin:var(--bm,30px) 0}
+.r{font:400 var(--fr,22px)/1.45 'Inter',sans-serif;color:#EAF2FB}
+.r span{color:var(--chiaro2);padding:0 .5em}
+/* profilo */
+#profilo{width:1080px;height:1080px;background:radial-gradient(circle at 50% 42%,var(--blu2),var(--blu) 68%)}
+#profilo img{position:absolute;left:50%;bottom:0;width:1010px;transform:translateX(-46%)}
+/* facebook 1640x624: il centro resta visibile anche su telefono */
+#facebook{width:1640px;height:624px}
+#facebook .txt{left:0;right:0;top:120px;text-align:center;--fu:20px;--fn:46px;--fc:132px;--fr:24px}
+#facebook .b{margin:30px auto}
+/* linkedin 1584x396: la foto copre l'angolo in basso a sinistra */
+#linkedin{width:1584px;height:396px}
+#linkedin .txt{right:90px;top:56px;text-align:right;--fu:16px;--fn:34px;--fc:96px;--fr:19px;--bm:20px}
+#linkedin .b{margin-left:auto}
+/* x 1500x500 */
+#x{width:1500px;height:500px}
+#x .txt{right:100px;top:78px;text-align:right;--fu:17px;--fn:38px;--fc:110px;--fr:20px;--bm:24px}
+#x .b{margin-left:auto}
+</style></head><body>
+<div class="g" id="profilo"><img src="ritratto-scontornato.png" alt=""></div>
+<div class="g" id="facebook"><div class="txt"><div class="u">massimilianobombonati.it</div><div class="n">Massimiliano</div><div class="c">Bombonati</div><div class="b"></div><div class="r">Segretario Generale di Rete Popolare<span>·</span>Capo di Gabinetto del Sindaco di Magenta</div></div></div>
+<div class="g" id="linkedin"><div class="txt"><div class="u">massimilianobombonati.it</div><div class="n">Massimiliano</div><div class="c">Bombonati</div><div class="b"></div><div class="r">Segretario Generale di Rete Popolare<span>·</span>Capo di Gabinetto del Sindaco di Magenta</div></div></div>
+<div class="g" id="x"><div class="txt"><div class="u">massimilianobombonati.it</div><div class="n">Massimiliano</div><div class="c">Bombonati</div><div class="b"></div><div class="r">Segretario Generale di Rete Popolare<span>·</span>Capo di Gabinetto del Sindaco di Magenta</div></div></div>
+</body></html>
