@@ -28,7 +28,7 @@ A ogni modifica del ramo `main` GitHub rigenera e pubblica il sito da solo (`.gi
    - `pubblica: no` lo tiene nascosto
 3. Sotto l'intestazione il testo, in Markdown: `## Titoletto`, `*corsivo*`, `> citazione`.
 
-Il pezzo «Vivissimi» (con Deborah Giovanati) è già pronto con `pubblica: no`: per metterlo online basta scrivere `pubblica: si` e, se esce su un giornale, compilare `fonte` e `link`.
+Se il giornale ha cambiato il titolo, scriverlo in `titolo_fonte`: compare nella nota «Pubblicato originariamente su…».
 
 ## Aggiungere un video o una puntata
 

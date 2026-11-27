@@ -438,7 +438,8 @@ def pagina_intervento(iv, prec, succ):
     firme = "".join(f"<p class='firma'>{e(p.split(',')[0])}<small>{e(','.join(p.split(',')[1:]).strip())}</small></p>" if "," in p else f"<p class='firma'>{e(p)}</p>" for p in parti)
     fonte = ""
     if iv.get("link"):
-        fonte = f"""<div class="q fonte"><p>Pubblicato originariamente su <b>{e(iv['fonte'])}</b> {il_data(iv['data'])}.</p>
+        tf = f" con il titolo «{e(iv['titolo_fonte'])}»" if iv.get("titolo_fonte") else ""
+        fonte = f"""<div class="q fonte"><p>Pubblicato originariamente su <b>{e(iv['fonte'])}</b> {il_data(iv['data'])}{tf}.</p>
 <a class="btn btn--line btn--sm" href="{e(iv['link'])}" target="_blank" rel="noopener">Leggi sull'originale ↗</a></div>"""
     pager = ""
     if prec or succ:
