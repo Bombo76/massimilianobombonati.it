@@ -90,7 +90,7 @@ def social():
 
 
 # ---------------------------------------------------------------- impaginazione
-NAV = [("interventi", "Interventi"), ("video", "Video e podcast"), ("chi-sono", "Chi sono"),
+NAV = [("chi-sono", "Chi sono"), ("interventi", "Interventi"), ("video", "Video e podcast"),
        ("rete-popolare", "Rete Popolare"), ("archivio", "Archivio")]
 
 
@@ -289,7 +289,7 @@ def home(interventi, archivio):
   </div>
 </section>"""
 
-    blocco_iv = f"""<section class="sec sec--alt" id="interventi">
+    blocco_iv = f"""<section class="sec" id="interventi">
   <div class="wrap">
     <div class="head"><div><p class="eyebrow">Gli interventi</p><h2 class="title title--xl">Interventi</h2></div>
     <a class="btn btn--line" href="/interventi/">Tutti gli interventi</a></div>
@@ -304,7 +304,7 @@ def home(interventi, archivio):
 
     video = "".join(scheda_video(v) for v in MEDIA["video"])
     puntate = "".join(scheda_puntata(p) for p in sorted(MEDIA["podcast"], key=lambda p: (p["data"], int(re.search(r"(\d+)$", p.get("puntata", "0")).group(1))), reverse=True))
-    blocco_media = f"""<section class="sec" id="video">
+    blocco_media = f"""<section class="sec sec--alt" id="video">
   <div class="wrap">
     <div class="head"><div><p class="eyebrow">Dove intervengo</p><h2 class="title title--xl">Video e podcast</h2></div>
     <a class="btn btn--line" href="{e(SITO['youtubeRP'])}" target="_blank" rel="noopener">{icona('youtube')}Canale di Rete Popolare</a></div>
@@ -405,7 +405,7 @@ def home(interventi, archivio):
     {f'<a class="btn btn--bord" href="{e(bott["link"])}">{e(bott["testo"])}</a>' if bott.get('link') else ''}
   </div>
 </section>"""
-    corpo = hero + fascia_camp + (evidenza(in_ev) if in_ev else "") + blocco_iv + fascia + blocco_media + blocco_chi + blocco_rp
+    corpo = hero + fascia_camp + (evidenza(in_ev) if in_ev else "") + blocco_chi + blocco_iv + fascia + blocco_media + blocco_rp
     ld = json.dumps({"@context": "https://schema.org", "@type": "Person", "name": SITO["nome"], "url": BASE + "/",
                      "jobTitle": "Segretario Generale di Rete Popolare",
                      "affiliation": {"@type": "Organization", "name": "Rete Popolare", "url": SITO["retepopolare"]},
