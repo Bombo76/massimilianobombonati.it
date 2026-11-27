@@ -110,8 +110,9 @@ def pagina(titolo, corpo, *, percorso, descrizione=None, home=False, attuale=Non
     gc = SITO.get("goatcounter")
     stat = f'<script data-goatcounter="https://{e(gc)}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>' if gc else ""
     tit = titolo if home else f"{titolo} – {SITO['nome']}"
+    tema = f' data-tema="{e(SITO["tema"])}"' if SITO.get("tema", "bordeaux") != "bordeaux" else ""
     return f"""<!DOCTYPE html>
-<html lang="it">
+<html lang="it"{tema}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">

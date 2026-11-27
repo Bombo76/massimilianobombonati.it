@@ -301,3 +301,15 @@ a.q:hover,.q--link:hover{transform:translateY(-3px);box-shadow:var(--scaglia-h)}
 .ep__media .vid__play{place-items:end;padding:14px}
 .ep__media iframe{background:#0d1a2c}
 .sub-note{margin:14px 0 0;max-width:62ch;font:400 17px/1.6 var(--serif);color:var(--muted,#5f5e5a)}
+
+/* ---------- tema alternativo «blu»: blu di Rete Popolare + azzurro Forza Italia ----------
+   Si attiva con "tema": "blu" in data/sito.json. Stesse regole del bordeaux, cambiano solo i colori. */
+[data-tema="blu"]{
+  --bord:#22396F; --bord-2:#2C4A8C; --bord-deep:#192C58; --bord-ink:#101E3E;
+  --rose:#D6E6F7; --rose-2:#A8C8EC;
+  --azz:#1E88D9;
+}
+[data-tema="blu"] .bar{background:var(--azz)}
+[data-tema="blu"] .hero .bar{background:var(--azz)}
+[data-tema="blu"] .eyebrow{color:var(--azz)}
+[data-tema="blu"] .hero .eyebrow,[data-tema="blu"] .phero .eyebrow{color:var(--rose-2)}
