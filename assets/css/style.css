@@ -313,3 +313,11 @@ a.q:hover,.q--link:hover{transform:translateY(-3px);box-shadow:var(--scaglia-h)}
 [data-tema="blu"] .hero .bar{background:var(--azz)}
 [data-tema="blu"] .eyebrow{color:var(--azz)}
 [data-tema="blu"] .hero .eyebrow,[data-tema="blu"] .phero .eyebrow{color:var(--rose-2)}
+
+/* fascia di campagna in azzurro Forza Italia ("colore": "azzurro" in campagna) */
+.camp--azz{background:#1E88D9;border-bottom:0;color:#fff}
+.camp--azz h2{color:#fff}
+.camp--azz .eyebrow{color:rgba(255,255,255,.85)}
+.camp--azz .camp__lista{border-color:rgba(255,255,255,.6);color:#fff}
+.camp--azz .btn--bord{background:#fff;color:#1E88D9;border-color:#fff}
+.camp--azz .btn--bord:hover{background:#EAF4FC;color:#156BB0}

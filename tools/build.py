@@ -414,7 +414,8 @@ def home(interventi, archivio):
         simbolo = (f'<img class="camp__sim" src="/{e(sim)}" alt="Simbolo di {e(camp.get("lista", ""))}" width="96" height="96">'
                    if sim and (ROOT / sim).exists() else f'<span class="camp__lista">{e(camp.get("lista", ""))}</span>')
         bott = camp.get("bottone") or {}
-        fascia_camp = f"""<section class="camp" aria-label="Candidatura">
+        cls = "camp camp--azz" if camp.get("colore") == "azzurro" else "camp"
+        fascia_camp = f"""<section class="{cls}" aria-label="Candidatura">
   <div class="wrap camp__in">
     {simbolo}
     <div class="camp__txt"><p class="eyebrow">{e(camp.get('etichetta', ''))}</p><h2>{e(camp.get('titolo', ''))}</h2><p>{e(camp.get('testo', ''))}</p></div>
