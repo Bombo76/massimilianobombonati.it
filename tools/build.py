@@ -253,12 +253,25 @@ def scheda_video(v):
 
 
 def scheda_puntata(p):
-    m = re.search(r"Ep\.\s*(\d+)", p.get("puntata", ""))
-    n = m.group(1) if m else ""
-    return f"""<a class="q ep" href="https://open.spotify.com/episode/{e(p['id'])}" target="_blank" rel="noopener">
-  <span class="ep__n" aria-hidden="true">Ep.<b>{n}</b></span>
-  <span><small>{e(p.get('puntata', ''))} · {data_it(p['data'])}</small><h4>{e(p['titolo'])}</h4></span>
-</a>"""
+    m = re.search(r"St\.?\s*(\d+).*?Ep\.\s*(\d+)", p.get("puntata", ""))
+    st, n = (m.group(1), m.group(2)) if m else ("", "")
+    return f"""<article class="q vid">
+  <div class="vid__media ep__media" data-sp="{e(p['id'])}">
+    <button class="vid__play" type="button" aria-label="Ascolta la puntata: {e(p['titolo'])}"><span></span></button>
+    <img class="ep__art" src="/assets/img/stoccata-art.jpg" alt="" loading="lazy" width="360" height="360">
+    <div class="ep__lab" aria-hidden="true"><small>La Stoccata</small><b>Ep. {n}</b><i>Stagione {st}</i></div>
+  </div>
+  <div class="vid__body">
+    <span class="vid__date">{data_it(p['data'])} · Podcast</span>
+    <h3>{e(p['titolo'])}</h3>
+    <a class="link" href="https://open.spotify.com/episode/{e(p['id'])}" target="_blank" rel="noopener">Ascolta su Spotify ↗</a>
+  </div>
+</article>"""
+
+
+def _num_puntata(p):
+    m = re.search(r"St\.?\s*(\d+).*?Ep\.\s*(\d+)", p.get("puntata", ""))
+    return (int(m.group(1)), int(m.group(2))) if m else (0, 0)
 
 
 # ---------------------------------------------------------------- home
@@ -304,17 +317,18 @@ def home(interventi, archivio):
     fascia = f"""<section class="band" aria-label="Citazione"><div class="wrap"><blockquote>«{e(cit['testo'])}»</blockquote><p>{e(cit['fonte'])}</p></div></section>""" if cit else ""
 
     video = "".join(scheda_video(v) for v in MEDIA["video"])
-    puntate = "".join(scheda_puntata(p) for p in sorted(MEDIA["podcast"], key=lambda p: (p["data"], int(re.search(r"(\d+)$", p.get("puntata", "0")).group(1))), reverse=True))
+    puntate = "".join(scheda_puntata(p) for p in sorted(MEDIA["podcast"], key=_num_puntata, reverse=True))
     blocco_media = f"""<section class="sec sec--alt" id="video">
   <div class="wrap">
     <div class="head"><div><p class="eyebrow">Dove intervengo</p><h2 class="title title--xl">Video e podcast</h2></div>
     <a class="btn btn--line" href="{e(SITO['youtubeRP'])}" target="_blank" rel="noopener">{icona('youtube')}Canale di Rete Popolare</a></div>
     <span class="bar" aria-hidden="true"></span>
     <div class="grid grid--2">{video}</div>
-    <p class="yt-note" style="margin-top:14px">Il video si carica da YouTube (modalità senza cookie) solo dopo aver premuto «play».</p>
-    {f"""<div class="subhead"><h3>La Stoccata</h3>
+    <p class="yt-note" style="margin-top:14px">I video si caricano da YouTube (modalità senza cookie) solo dopo aver premuto «play».</p>
+    {f"""<div class="subhead"><h3>Le mie puntate de La Stoccata</h3>
       <a class="btn btn--bord btn--sm" href="{e(SITO['stoccata']['spotify'])}" target="_blank" rel="noopener">{icona('spotify')}Tutte le puntate</a></div>
-    <div class="eps">{puntate}</div>""" if puntate else ''}
+    <div class="grid" style="margin-top:28px">{puntate}</div>
+    <p class="yt-note" style="margin-top:14px">Il lettore di Spotify si carica solo dopo aver premuto «play».</p>""" if puntate else ''}
   </div>
 </section>"""
 

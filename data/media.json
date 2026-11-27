@@ -1,5 +1,5 @@
 {
-  "_nota": "Video e puntate in cui compare Massimiliano Bombonati. In alto i più recenti. Video YouTube: id = la parte dopo watch?v= ; miniatura facoltativa in assets/video/<id>.jpg. Puntate de La Stoccata: si mettono qui solo quelle da mettere in evidenza (id = la parte dopo /episode/ su Spotify); se la lista è vuota la sezione non compare.",
+  "_nota": "Video e puntate in cui compare Massimiliano Bombonati. Video YouTube: id = la parte dopo watch?v= ; miniatura facoltativa in assets/video/<id>.jpg. Puntate de La Stoccata: id = la parte dopo /episode/ su Spotify; data AAAA-MM-GG oppure AAAA-MM; la miniatura si genera con tools/miniature_stoccata.py.",
   "video": [
     {
       "id": "PyXTLDoXdtA",
@@ -16,7 +16,7 @@
       "luogo": "Diretta YouTube"
     }
   ],
-  "podcast_archivio": [
+  "podcast": [
     {
       "id": "3spYJep4veUHmzP4lInmGS",
       "data": "2026-09",
@@ -37,34 +37,33 @@
     },
     {
       "id": "6MDPp3sbUG9sOoszLxqikv",
-      "data": "2026-10",
+      "data": "2026-10-02",
       "titolo": "Le suppletive in Calabria",
       "puntata": "St. 4 · Ep. 9"
     },
     {
       "id": "19TWV0yvg0tS6KmWIXQg2H",
-      "data": "2026-09",
+      "data": "2026-09-23",
       "titolo": "Lo scenario politico tedesco, con Rodolfo Casadei",
       "puntata": "St. 4 · Ep. 5"
     },
     {
       "id": "60E61DkgpC0b8HgKxfmEPI",
-      "data": "2026-09",
+      "data": "2026-09-21",
       "titolo": "Pontida",
       "puntata": "St. 4 · Ep. 4"
     },
     {
       "id": "2IlKWapAgRSjpLdwuDzkLe",
-      "data": "2026-09",
+      "data": "2026-09-16",
       "titolo": "La libertà e il limite — Fine vita, con Deborah Giovanati e Valentina Castaldini",
       "puntata": "St. 4 · Ep. 2"
     },
     {
       "id": "7srRGcM3fP4T61HtosAvrf",
-      "data": "2026-09",
+      "data": "2026-09-14",
       "titolo": "Quarta stagione: si torna in classe",
       "puntata": "St. 4 · Ep. 1"
     }
-  ],
-  "podcast": []
+  ]
 }

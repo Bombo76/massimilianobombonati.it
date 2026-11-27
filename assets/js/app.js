@@ -28,6 +28,21 @@
     });
   });
 
+  // puntate Spotify: il lettore si carica solo dopo il clic
+  document.querySelectorAll('.vid__media[data-sp]').forEach(function (box) {
+    var btn = box.querySelector('.vid__play');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.src = 'https://open.spotify.com/embed/episode/' + encodeURIComponent(box.getAttribute('data-sp')) + '?theme=0';
+      f.title = btn.getAttribute('aria-label') || 'Puntata';
+      f.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+      f.loading = 'lazy';
+      box.innerHTML = '';
+      box.appendChild(f);
+    });
+  });
+
   // archivio: filtro per tema e ricerca nei titoli
   var arch = document.getElementById('arch');
   if (arch) {
