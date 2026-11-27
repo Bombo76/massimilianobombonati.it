@@ -2,7 +2,7 @@
   "_nota": "Impostazioni generali del sito. Si modifica solo il testo tra virgolette.",
   "nome": "Massimiliano Bombonati",
   "url": "https://www.massimilianobombonati.it",
-  "descrizione": "Massimiliano Bombonati, Segretario Generale di Rete Popolare. Interventi, video e archivio del blog 2005–2011.",
+  "descrizione": "Massimiliano Bombonati, Segretario Generale di Rete Popolare. Interventi e video.",
   "ruolo": "Segretario Generale di Rete Popolare · Capo di Gabinetto del Sindaco di Magenta",
   "social": {
     "linkedin": "https://www.linkedin.com/in/bombonati/",
@@ -23,7 +23,7 @@
   ],
   "apertura": {
     "eyebrow": "Milano · Magenta · Rete Popolare",
-    "lead": "Mi occupo di amministrazione pubblica dal 1999. Qui raccolgo i miei interventi, i video e l'archivio del blog degli anni in Consiglio di Zona.",
+    "lead": "Mi occupo di amministrazione pubblica dal 1999. Qui raccolgo i miei interventi e i video.",
     "numeri": [
       [
         "1999",
@@ -62,5 +62,6 @@
     }
   },
   "archivioSottotitolo": "Il blog degli anni in Consiglio di Zona 6.",
-  "archivioNota": "Tra il 2005 e il 2011, negli anni in Consiglio di Zona 6, ho tenuto un blog. Lo conservo qui come l'ho scritto allora: il racconto di un lavoro sul territorio."
+  "archivioNota": "Tra il 2005 e il 2011, negli anni in Consiglio di Zona 6, ho tenuto un blog. Lo conservo qui come l'ho scritto allora: il racconto di un lavoro sul territorio.",
+  "archivioPubblico": false
 }

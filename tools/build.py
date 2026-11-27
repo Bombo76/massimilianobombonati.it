@@ -91,7 +91,7 @@ def social():
 
 # ---------------------------------------------------------------- impaginazione
 NAV = [("chi-sono", "Chi sono"), ("interventi", "Interventi"), ("video", "Video e podcast"),
-       ("rete-popolare", "Rete Popolare"), ("archivio", "Archivio")]
+       ("rete-popolare", "Rete Popolare")] + ([("archivio", "Archivio")] if SITO.get("archivioPubblico") else [])
 
 
 def pagina(titolo, corpo, *, percorso, descrizione=None, home=False, attuale=None, og_tipo="website", extra_head="", indicizza=True):
@@ -163,7 +163,7 @@ def piede(pre):
       <a href="{pre}#video">Video e podcast</a>
       <a href="{pre}#chi-sono">Chi sono</a>
       <a href="/percorso/">Percorso</a>
-      <a href="/archivio/">Archivio 2005–2011</a>
+      {'<a href="/archivio/">Archivio 2005–2011</a>' if SITO.get("archivioPubblico") else ''}
       <a href="{pre}#rete-popolare">Rete Popolare</a>
       <a href="{e(SITO['stoccata']['spotify'])}" target="_blank" rel="noopener">La Stoccata</a>
       <a href="/feed.xml">Feed RSS</a>
@@ -567,7 +567,10 @@ def main():
     scrivi("/", home(interventi, archivio))
     scrivi("/interventi/", pagina_interventi(interventi))
     scrivi("/percorso/", pagina_percorso())
-    scrivi("/archivio/", pagina_archivio(archivio))
+    if not SITO.get("archivioPubblico"):
+        archivio = []
+    else:
+        scrivi("/archivio/", pagina_archivio(archivio))
     for i, iv in enumerate(interventi):
         succ = interventi[i - 1] if i > 0 else None
         prec = interventi[i + 1] if i + 1 < len(interventi) else None
@@ -579,20 +582,20 @@ def main():
 
     # indirizzi del vecchio sito WordPress
     scrivi("/category/interventi/", rinvio("/interventi/"))
-    scrivi("/category/archivio_storico/", rinvio("/archivio/"))
+    scrivi("/category/archivio_storico/", rinvio("/archivio/" if SITO.get("archivioPubblico") else "/"))
     scrivi("/chi-sono/", rinvio("/#chi-sono"))
     scrivi("/feed/", rinvio("/feed.xml"))
 
     corpo404 = phero("Errore 404", "Pagina non trovata", "L'indirizzo potrebbe essere cambiato con il nuovo sito.") + """
-<div class="wrap page"><div class="read"><div class="q art"><p>Dalla prima pagina trovi gli interventi, i video e l'archivio del blog.</p>
-<div class="row-btn"><a class="btn btn--bord" href="/">Prima pagina</a><a class="btn btn--line" href="/archivio/">Archivio</a></div></div></div></div>"""
+<div class="wrap page"><div class="read"><div class="q art"><p>Dalla prima pagina trovi gli interventi e i video.</p>
+<div class="row-btn"><a class="btn btn--bord" href="/">Prima pagina</a><a class="btn btn--line" href="/interventi/">Interventi</a></div></div></div></div>"""
     (OUT / "404.html").write_text(pagina("Pagina non trovata", corpo404, percorso="/404.html"), encoding="utf-8")
     (OUT / "feed.xml").write_text(feed(interventi), encoding="utf-8")
     urls = ["/", "/interventi/", "/percorso/"] + [x["url"] for x in interventi]
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                                      + "".join(f"<url><loc>{BASE}{u}</loc></url>" for u in urls) + "</urlset>\n", encoding="utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
-    print(f"Fatto: {len(interventi)} interventi, {len(archivio)} post d'archivio → {OUT}")
+    print(f"Fatto: {len(interventi)} interventi, archivio {'pubblicato: ' + str(len(archivio)) + ' post' if archivio else 'non pubblicato'} → {OUT}")
 
 
 if __name__ == "__main__":

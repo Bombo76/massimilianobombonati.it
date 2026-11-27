@@ -47,9 +47,13 @@ python3 tools/build.py
 cd _site && python3 -m http.server 8000     # poi aprire http://localhost:8000
 ```
 
+## Archivio del vecchio blog
+
+Per ora non è pubblicato (`"archivioPubblico": false` in `data/sito.json`). I 76 post scelti restano in `contenuti/archivio/`, già corretti nei refusi, con la nota d'apertura in `archivioNota`: per riaprire l'archivio basta scrivere `true`, e tornano la pagina, i singoli post (fuori da Google) e la voce nel menu.
+
 ## Vecchi indirizzi
 
-Gli indirizzi dei post del vecchio sito WordPress restano uguali (`/titolo-del-post/`). `/category/interventi/`, `/category/archivio_storico/`, `/chi-sono/` e `/feed/` rimandano alle nuove pagine.
+Finché l'archivio non è pubblicato, gli indirizzi dei vecchi post portano alla pagina «non trovata»; se lo si riapre, tornano uguali a quelli di WordPress (`/titolo-del-post/`). `/category/interventi/`, `/category/archivio_storico/`, `/chi-sono/` e `/feed/` rimandano alle nuove pagine.
 
 ## Dominio
 
