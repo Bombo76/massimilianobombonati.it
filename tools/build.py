@@ -91,7 +91,9 @@ def social():
 
 
 # ---------------------------------------------------------------- impaginazione
-NAV = [("chi-sono", "Chi sono"), ("interventi", "Interventi"), ("video", "Video e podcast"),
+# «Video e podcast» solo se in data/media.json ci sono puntate in evidenza; altrimenti «Video»
+SEZ_VIDEO = "Video e podcast" if MEDIA.get("podcast") else "Video"
+NAV = [("chi-sono", "Chi sono"), ("interventi", "Interventi"), ("video", SEZ_VIDEO),
        ("rete-popolare", "Rete Popolare")] + ([("archivio", "Archivio")] if SITO.get("archivioPubblico") else [])
 
 
@@ -162,7 +164,7 @@ def piede(pre):
     </div>
     <nav class="foot__nav" aria-label="Collegamenti a piè di pagina">
       <a href="/interventi/">Interventi</a>
-      <a href="{pre}#video">Video e podcast</a>
+      <a href="{pre}#video">{SEZ_VIDEO}</a>
       <a href="{pre}#chi-sono">Chi sono</a>
       <a href="/percorso/">Percorso</a>
       {'<a href="/archivio/">Archivio 2005–2011</a>' if SITO.get("archivioPubblico") else ''}
@@ -298,7 +300,7 @@ def home(interventi, archivio):
     <p class="hero__role">{e(ruolo)}</p>
     <div class="hero__cta">
       <a class="btn btn--light" href="#interventi">Leggi gli interventi</a>
-      <a class="btn btn--ghost" href="#video">Video e podcast</a>
+      <a class="btn btn--ghost" href="#video">{SEZ_VIDEO}</a>
     </div>
     <dl class="stats">{numeri}</dl>
   </div>
@@ -321,15 +323,14 @@ def home(interventi, archivio):
     puntate = "".join(scheda_puntata(p) for p in sorted(MEDIA["podcast"], key=_num_puntata, reverse=True))
     blocco_media = f"""<section class="sec sec--alt" id="video">
   <div class="wrap">
-    <div class="head"><div><p class="eyebrow">Dove intervengo</p><h2 class="title title--xl">Video e podcast</h2></div>
+    <div class="head"><div><p class="eyebrow">Dove intervengo</p><h2 class="title title--xl">{SEZ_VIDEO}</h2></div>
     <a class="btn btn--line" href="{e(SITO['youtubeRP'])}" target="_blank" rel="noopener">{icona('youtube')}Canale di Rete Popolare</a></div>
     <span class="bar" aria-hidden="true"></span>
     <div class="grid grid--2">{video}</div>
     <p class="yt-note" style="margin-top:14px">I video si caricano da YouTube (modalità senza cookie) solo dopo aver premuto «play».</p>
-    <div class="subhead"><h3>La Stoccata</h3>
-      <a class="btn btn--bord btn--sm" href="{e(SITO['stoccata']['spotify'])}" target="_blank" rel="noopener">{icona('spotify')}Ascolta su Spotify</a></div>
-    <p class="sub-note">Sono co-host de La Stoccata, il podcast di Rete Popolare: <em>libere riflessioni irriverenti su spinosa attualità politica</em>.</p>
-    {f'<div class="grid" style="margin-top:28px">{puntate}</div>' if puntate else ''}
+    {f"""<div class="subhead"><h3>La Stoccata</h3>
+      <a class="btn btn--bord btn--sm" href="{e(SITO['stoccata']['spotify'])}" target="_blank" rel="noopener">{icona('spotify')}Tutte le puntate</a></div>
+    <div class="grid" style="margin-top:28px">{puntate}</div>""" if puntate else ''}
   </div>
 </section>"""
 
