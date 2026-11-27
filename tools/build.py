@@ -325,10 +325,10 @@ def home(interventi, archivio):
     <span class="bar" aria-hidden="true"></span>
     <div class="grid grid--2">{video}</div>
     <p class="yt-note" style="margin-top:14px">I video si caricano da YouTube (modalità senza cookie) solo dopo aver premuto «play».</p>
-    {f"""<div class="subhead"><h3>Le mie puntate de La Stoccata</h3>
-      <a class="btn btn--bord btn--sm" href="{e(SITO['stoccata']['spotify'])}" target="_blank" rel="noopener">{icona('spotify')}Tutte le puntate</a></div>
-    <div class="grid" style="margin-top:28px">{puntate}</div>
-    <p class="yt-note" style="margin-top:14px">Il lettore di Spotify si carica solo dopo aver premuto «play».</p>""" if puntate else ''}
+    <div class="subhead"><h3>La Stoccata</h3>
+      <a class="btn btn--bord btn--sm" href="{e(SITO['stoccata']['spotify'])}" target="_blank" rel="noopener">{icona('spotify')}Ascolta su Spotify</a></div>
+    <p class="sub-note">Sono tra le voci de La Stoccata, il podcast di Rete Popolare: commento politico in diretta, tre mattine a settimana.</p>
+    {f'<div class="grid" style="margin-top:28px">{puntate}</div>' if puntate else ''}
   </div>
 </section>"""
 
@@ -373,7 +373,7 @@ def home(interventi, archivio):
         <div>
           <p class="eyebrow">Il podcast</p>
           <h3>La Stoccata</h3>
-          <p>Il podcast di Rete Popolare in diretta su Clubhouse: quindici minuti di libere riflessioni irriverenti sui temi più spinosi dell'attualità politica.</p>
+          <p>Il podcast di Rete Popolare in diretta su Clubhouse: quindici minuti di libere riflessioni irriverenti sui temi più spinosi dell'attualità politica. Ne sono una delle voci.</p>
           <div class="row-btn">
             <a class="btn btn--bord btn--sm" href="{e(st['spotify'])}" target="_blank" rel="noopener">{icona('spotify')}Spotify</a>
             <a class="btn btn--line btn--sm" href="{e(st['instagram'])}" target="_blank" rel="noopener">{icona('instagram')}@la_stoccata</a>

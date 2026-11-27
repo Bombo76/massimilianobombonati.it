@@ -16,7 +16,7 @@
       "luogo": "Diretta YouTube"
     }
   ],
-  "podcast": [
+  "podcast_archivio": [
     {
       "id": "3spYJep4veUHmzP4lInmGS",
       "data": "2026-09",
@@ -65,5 +65,6 @@
       "titolo": "Quarta stagione: si torna in classe",
       "puntata": "St. 4 · Ep. 1"
     }
-  ]
+  ],
+  "podcast": []
 }
