@@ -51,8 +51,8 @@
   "archivioNota": "Tra il 2005 e il 2011, negli anni in Consiglio di Zona 6, ho tenuto un blog. Lo conservo qui come l'ho scritto allora: il racconto di un lavoro sul territorio.",
   "archivioPubblico": false,
   "newsletter": {
-    "_nota": "Iscrizione ai miei interventi via Substack: il tasto porta alla pagina di iscrizione della pubblicazione. Lasciare vuoto 'substack' per nascondere il riquadro.",
-    "substack": "https://bombonatimax.substack.com",
+    "_nota": "Riquadro di iscrizione via Substack, per ora spento. Per riaccenderlo: 'substack': 'https://bombonatimax.substack.com'.",
+    "substack": "",
     "titolo": "Ricevi i miei interventi",
     "testo": "Quando pubblico un intervento ti arriva per email. È gratis e ci si cancella con un clic."
   }

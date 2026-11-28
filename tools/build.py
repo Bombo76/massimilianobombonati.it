@@ -481,6 +481,7 @@ def pagina_intervento(iv, prec, succ):
   <article class="q art">{iv['html']}{firme}</article>
   {fonte}
   {newsletter()}
+  <nav class="segui" aria-label="Seguimi sui social">{social()}</nav>
   {pager}
   <div class="more"><a class="btn btn--bord" href="/interventi/">Tutti gli interventi</a></div>
 </div></div>"""

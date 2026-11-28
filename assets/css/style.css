@@ -356,3 +356,6 @@ a.q:hover,.q--link:hover{transform:translateY(-3px);box-shadow:var(--scaglia-h)}
 .nl__az .btn svg{width:16px;height:16px;fill:currentColor;margin-right:8px}
 .read .nl__az,.page>.nl .nl__az{justify-self:start;text-align:left}
 @media (max-width:760px){.nl__az{justify-self:stretch;text-align:left}.nl__az .btn{width:100%;justify-content:center}}
+/* in fondo a ogni intervento: le icone dei social, centrate */
+.segui{margin:clamp(28px,4vw,40px) 0 4px}
+.segui .social{justify-content:center;margin-top:0;gap:12px}
