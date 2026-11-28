@@ -219,9 +219,7 @@ def evidenza(iv):
     if iv.get("link"):
         fonte = f'<a class="btn btn--line" href="{e(iv["link"])}" target="_blank" rel="noopener">Su {e(iv["fonte"].split(" · ")[0])} ↗</a>'
     cit = iv.get("citazione") or iv.get("sintesi", "")
-    return f"""<section class="spot" id="evidenza" aria-label="In evidenza">
-  <div class="wrap">
-    <article class="q feat">
+    return f"""<article class="q feat" id="evidenza">
       <div class="feat__txt">
         <p class="eyebrow">In evidenza · {e(iv.get('tipo', 'Intervento'))}</p>
         <h2>{e(iv['titolo'])}</h2>
@@ -233,9 +231,7 @@ def evidenza(iv):
         <blockquote>{e(cit)}</blockquote>
         <p class="src">{data_it(iv['data'])}{' · ' + e(iv['fonte']) if iv.get('fonte') else ''}</p>
       </div>
-    </article>
-  </div>
-</section>"""
+    </article>"""
 
 
 def scheda_video(v):
@@ -284,9 +280,9 @@ def home(interventi, archivio):
     in_ev = next((i for i in interventi if i.get("evidenza", "").lower() == "si"), interventi[0] if interventi else None)
     altri = [i for i in interventi if i is not in_ev][:6]
     foto = ""
-    if (ROOT / "assets/img/ritratto-hero.webp").exists():
-        foto = ('<picture class="hero__foto"><source srcset="/assets/img/ritratto-hero.webp" type="image/webp">'
-                '<img src="/assets/img/ritratto-hero.png" alt="Massimiliano Bombonati" width="720" height="720" fetchpriority="high"></picture>')
+    if (ROOT / "assets/img/ritratto-cerchio.webp").exists():
+        foto = ('<picture class="hero__foto"><source srcset="/assets/img/ritratto-cerchio.webp" type="image/webp">'
+                '<img src="/assets/img/ritratto-cerchio.jpg" alt="Massimiliano Bombonati" width="640" height="640" fetchpriority="high"></picture>')
     camp = SITO.get("campagna", {})
     attiva = str(camp.get("attiva", "")).lower() in ("si", "true", "1")
     ruolo = SITO["ruolo"] + (f" · {camp['riga_ruolo']}" if attiva and camp.get("riga_ruolo") else "")
@@ -308,13 +304,13 @@ def home(interventi, archivio):
 
     blocco_iv = f"""<section class="sec" id="interventi">
   <div class="wrap">
-    <div class="head"><div><p class="eyebrow">Gli interventi</p><h2 class="title title--xl">Interventi</h2></div>
+    <div class="head"><div><p class="eyebrow">Articoli, lettere e prese di posizione</p><h2 class="title title--xl">Interventi</h2></div>
     <a class="btn btn--line" href="/interventi/">Tutti gli interventi</a></div>
     <span class="bar" aria-hidden="true"></span>
-    <p class="lead narrow">Articoli, lettere e prese di posizione.</p>
-    <div class="grid grid--fit">{''.join(scheda_intervento(i) for i in altri)}</div>
+    {evidenza(in_ev) if in_ev else ''}
+    {f'<div class="grid grid--fit iv-altri">{"".join(scheda_intervento(i) for i in altri)}</div>' if altri else ''}
   </div>
-</section>""" if altri else ""
+</section>""" if in_ev else ""
 
     cit = SITO.get("citazione")
     fascia = f"""<section class="band" aria-label="Citazione"><div class="wrap"><blockquote>«{e(cit['testo'])}»</blockquote><p>{e(cit['fonte'])}</p></div></section>""" if cit else ""
@@ -337,19 +333,17 @@ def home(interventi, archivio):
     foto = ROOT / "assets/img/ritratto.jpg"
     img = '<img class="bio__foto" src="/assets/img/ritratto.jpg" alt="Massimiliano Bombonati durante un intervento pubblico" width="209" height="187" loading="lazy">' if foto.exists() else ""
     bio = "".join(f"<p>{t}</p>" for t in SITO["bio"])
-    tappe = "".join(f'<li><span class="y">{e(t["anni"])}</span><span class="t">{e(t["titolo"])}</span></li>' for t in PERCORSO["tappe"])
     blocco_chi = f"""<section class="sec sec--alt" id="chi-sono">
   <div class="wrap">
     <p class="eyebrow">Due righe</p>
     <h2 class="title title--xl">Chi sono</h2>
     <span class="bar" aria-hidden="true"></span>
-    <div class="split" style="margin-top:0">
-      <div class="q bio">{img}{bio}{social()}</div>
-      <div class="q">
-        <p class="eyebrow">Il percorso</p>
-        <ol class="tl">{tappe}</ol>
-        <div class="row-btn"><a class="btn btn--bord" href="/percorso/">Il percorso completo</a></div>
+    <div class="q bio bio--larga">
+      <div class="bio__txt">{bio}
+        <div class="row-btn"><a class="btn btn--bord" href="/percorso/">Il mio percorso</a></div>
+        {social()}
       </div>
+      {img}
     </div>
   </div>
 </section>"""
@@ -423,7 +417,7 @@ def home(interventi, archivio):
     {f'<a class="btn btn--bord" href="{e(bott["link"])}">{e(bott["testo"])}</a>' if bott.get('link') else ''}
   </div>
 </section>"""
-    corpo = hero + fascia_camp + (evidenza(in_ev) if in_ev else "") + blocco_chi + blocco_iv + fascia + blocco_media + blocco_rp
+    corpo = hero + fascia_camp + blocco_chi + blocco_iv + fascia + blocco_media + blocco_rp
     ld = json.dumps({"@context": "https://schema.org", "@type": "Person", "name": SITO["nome"], "url": BASE + "/",
                      "jobTitle": "Segretario Generale di Rete Popolare",
                      "affiliation": {"@type": "Organization", "name": "Rete Popolare", "url": SITO["retepopolare"]},
