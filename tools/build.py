@@ -298,7 +298,7 @@ def home(interventi, archivio):
       <a class="btn btn--light" href="#interventi">Leggi gli interventi</a>
       <a class="btn btn--ghost" href="#video">{SEZ_VIDEO}</a>
     </div>
-    <dl class="stats">{numeri}</dl>
+    {f'<dl class="stats">{numeri}</dl>' if numeri else ''}
   </div>
 </section>"""
 
