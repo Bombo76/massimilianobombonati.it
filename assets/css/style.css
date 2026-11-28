@@ -337,3 +337,22 @@ a.q:hover,.q--link:hover{transform:translateY(-3px);box-shadow:var(--scaglia-h)}
 .bio--larga .bio__foto{float:none;width:200px;margin:4px 0 0}
 .bio--larga .row-btn{margin:22px 0 6px}
 @media (max-width:700px){.bio--larga{grid-template-columns:minmax(0,1fr)}.bio--larga .bio__foto{order:-1;width:140px}}
+
+/* newsletter (iscrizione via Substack) */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.nl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,48px);align-items:center;margin-top:clamp(28px,4vw,40px);padding:clamp(24px,3.5vw,40px);border-top:5px solid var(--azz,var(--bord))}
+.nl .eyebrow{display:flex;align-items:center;gap:8px}
+.nl .eyebrow svg{width:14px;height:14px;fill:currentColor}
+.nl h2{font:700 clamp(26px,3vw,36px)/1.1 var(--serif);color:var(--bord);margin:6px 0 10px}
+.nl__txt p:last-child{margin:0;font-size:18px}
+.nl__row{display:flex;gap:10px}
+.nl__row input{flex:1;min-width:0;font:400 17px var(--sans);padding:14px 18px;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--ink)}
+.nl__row input:focus{outline:2px solid var(--azz,var(--bord));outline-offset:2px;border-color:transparent}
+.nl__nota{margin:12px 4px 0;font:400 13px/1.5 var(--sans);color:var(--mute)}
+.nl__nota a{color:var(--bord)}
+.read .nl,.page>.nl{grid-template-columns:minmax(0,1fr)}
+@media (max-width:760px){.nl{grid-template-columns:minmax(0,1fr)}.nl__row{flex-direction:column}.nl__row .btn{justify-content:center}}
+.nl__az{justify-self:end;text-align:right;max-width:380px}
+.nl__az .btn svg{width:16px;height:16px;fill:currentColor;margin-right:8px}
+.read .nl__az,.page>.nl .nl__az{justify-self:start;text-align:left}
+@media (max-width:760px){.nl__az{justify-self:stretch;text-align:left}.nl__az .btn{width:100%;justify-content:center}}

@@ -235,6 +235,24 @@ def evidenza(iv):
     </article>"""
 
 
+def newsletter(id_campo="nl-email"):
+    nl = SITO.get("newsletter") or {}
+    base = (nl.get("substack") or "").rstrip("/")
+    if not base:
+        return ""
+    return f"""<aside class="q nl" aria-labelledby="{id_campo}-t">
+  <div class="nl__txt">
+    <p class="eyebrow">{icona('substack')}Newsletter</p>
+    <h2 id="{id_campo}-t">{e(nl.get('titolo', 'Ricevi i miei interventi'))}</h2>
+    <p>{e(nl.get('testo', ''))}</p>
+  </div>
+  <div class="nl__az">
+    <a class="btn btn--bord" href="{e(base)}/subscribe" target="_blank" rel="noopener">{icona('substack')}Iscriviti su Substack</a>
+    <p class="nl__nota">Si apre la pagina di Substack, dove pubblico gli stessi interventi: basta lasciare l'email.</p>
+  </div>
+</aside>"""
+
+
 def scheda_video(v):
     thumb = ROOT / "assets/video" / f"{v['id']}.jpg"
     img = f'<img src="/assets/video/{v["id"]}.jpg" alt="" loading="lazy" width="480" height="270">' if thumb.exists() else ""
@@ -310,6 +328,7 @@ def home(interventi, archivio):
     <span class="bar" aria-hidden="true"></span>
     {evidenza(in_ev) if in_ev else ''}
     {f'<div class="grid grid--fit iv-altri">{"".join(scheda_intervento(i) for i in altri)}</div>' if altri else ''}
+    {newsletter()}
   </div>
 </section>""" if in_ev else ""
 
@@ -461,6 +480,7 @@ def pagina_intervento(iv, prec, succ):
 <div class="wrap page"><div class="read">
   <article class="q art">{iv['html']}{firme}</article>
   {fonte}
+  {newsletter()}
   {pager}
   <div class="more"><a class="btn btn--bord" href="/interventi/">Tutti gli interventi</a></div>
 </div></div>"""
@@ -491,7 +511,7 @@ def pagina_post(p, prec, succ):
 
 def pagina_interventi(interventi):
     corpo = phero("Gli interventi", "Interventi", "Articoli, lettere e prese di posizione.") + f"""
-<div class="wrap page"><div class="grid" style="margin-top:0">{''.join(scheda_intervento(i, 'h2') for i in interventi)}</div></div>"""
+<div class="wrap page"><div class="grid" style="margin-top:0">{''.join(scheda_intervento(i, 'h2') for i in interventi)}</div>{newsletter()}</div>"""
     return pagina("Interventi", corpo, percorso="/interventi/", attuale="interventi")
 
 
