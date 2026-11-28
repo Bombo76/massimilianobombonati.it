@@ -11,7 +11,7 @@ Stessi colori del sito (blu di Rete Popolare, azzurro di Forza Italia), stesso c
 | `copertina-linkedin-1584x396.png` | Immagine di sfondo del profilo LinkedIn |
 | `copertina-x-1500x500.png` | Intestazione del profilo X |
 
-Instagram non ha copertina: bastano foto e biografia.
+Instagram e Substack non hanno copertina: bastano foto e biografia. Su Substack la stessa foto va sia nel profilo sia come logo della pubblicazione.
 
 Per cambiare un testo o un colore: modificare `modello.html` e rilanciare `python3 social/genera.py`.
 
@@ -31,6 +31,10 @@ Segretario Generale di Rete Popolare · Capo di Gabinetto del Sindaco di Magenta
 
 **LinkedIn — Titolo** (115/220), sito: massimilianobombonati.it
 Segretario Generale di Rete Popolare | Capo di Gabinetto del Sindaco di Magenta | Pubblica amministrazione dal 1999
+
+**Substack — Nome della pubblicazione e descrizione**
+Nome: Massimiliano Bombonati (oggi è «Bombonati Max»)
+Descrizione: Segretario Generale di Rete Popolare. Appunti di politica da Milano.
 
 ## In campagna
 
