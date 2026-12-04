@@ -364,7 +364,7 @@ a.q:hover,.q--link:hover{transform:translateY(-3px);box-shadow:var(--scaglia-h)}
    Meno segni da modello: niente occhielli sopra i titoli di sezione, niente
    lineette sotto i titoli, fondi neutri, bottoni ed etichette squadrati,
    angoli più asciutti. Le schede «a scaglia» restano. */
-:root{--bg-2:#EBEBEA;--r:6px}
+:root{--bg-2:#EBEBEA}
 .bar{display:none}
 .sec .head .eyebrow,.sec>.wrap>.eyebrow,.hero .eyebrow,.phero .eyebrow{display:none}
 .sec .title{margin-bottom:clamp(22px,3vw,34px)}
