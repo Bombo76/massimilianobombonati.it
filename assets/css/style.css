@@ -381,3 +381,5 @@ a.q:hover,.q--link:hover{transform:none}
 .nav .btn{border-radius:10px}
 .hero .display{margin-bottom:clamp(18px,2.4vw,28px)}
 .hero__role{margin:0}.hero__lead{margin-top:14px}
+.hero__lead{margin:0}.hero__role{margin:12px 0 0}
+.hero .hero__lead{max-width:860px}
