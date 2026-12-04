@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 import hashlib
 # versione dei file statici: cambia quando cambia il file, così i browser non usano la copia vecchia
 VER = {n: hashlib.sha1((ROOT / d / n).read_bytes()).hexdigest()[:8]
-       for d, n in [("assets/css", "fonts.css"), ("assets/css", "style.css"), ("assets/js", "app.js")]}
+       for d, n in [("assets/css", "fonts.css"), ("assets/css", "style.css"), ("assets/js", "app.js"), ("assets/img", "favicon.svg")]}
 OUT = ROOT / "_site"
 SITO = json.loads((ROOT / "data/sito.json").read_text(encoding="utf-8"))
 MEDIA = json.loads((ROOT / "data/media.json").read_text(encoding="utf-8"))
@@ -134,7 +134,7 @@ def pagina(titolo, corpo, *, percorso, descrizione=None, home=False, attuale=Non
 <meta property="og:image" content="{BASE}/assets/img/og.png">
 <meta property="og:locale" content="it_IT">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon.svg?v={VER["favicon.svg"]}" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="{e(SITO['nome'])} — Interventi" href="/feed.xml">
 <link rel="preload" href="/assets/fonts/lora-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/fonts.css?v={VER["fonts.css"]}">
