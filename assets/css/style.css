@@ -359,3 +359,24 @@ a.q:hover,.q--link:hover{transform:translateY(-3px);box-shadow:var(--scaglia-h)}
 /* in fondo a ogni intervento: le icone dei social, centrate */
 .segui{margin:clamp(28px,4vw,40px) 0 4px}
 .segui .social{justify-content:center;margin-top:0;gap:12px}
+
+/* ---------- registro «editoriale» (dicembre 2026) ----------
+   Meno segni da modello: niente occhielli sopra i titoli di sezione, niente
+   lineette sotto i titoli, fondi neutri, bottoni ed etichette squadrati,
+   angoli più asciutti. Le schede «a scaglia» restano. */
+:root{--bg-2:#EBEBEA;--r:6px}
+.bar{display:none}
+.sec .head .eyebrow,.sec>.wrap>.eyebrow,.hero .eyebrow,.phero .eyebrow{display:none}
+.sec .title{margin-bottom:clamp(22px,3vw,34px)}
+.sec .head{margin-bottom:clamp(22px,3vw,34px);align-items:flex-end}
+.sec .head .title{margin-bottom:0}
+.hero .display{margin-top:0}
+.btn{border-radius:3px;text-transform:none;letter-spacing:.01em;font-size:15px;padding:14px 22px}
+.btn--sm{font-size:13px;padding:10px 14px}
+.btn:hover{transform:none}
+.pill{border-radius:3px;letter-spacing:.08em}
+.link{text-transform:none;letter-spacing:0;font-size:15px}
+.eyebrow{letter-spacing:.14em}
+a.q:hover,.q--link:hover{transform:none}
+.nav .btn{border-radius:3px}
+.hero .display{margin-bottom:clamp(18px,2.4vw,28px)}

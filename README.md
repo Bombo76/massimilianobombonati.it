@@ -49,7 +49,7 @@ cd _site && python3 -m http.server 8000     # poi aprire http://localhost:8000
 
 ## Colori e fascia di campagna
 
-Il sito usa il tema blu (`"tema": "blu"` in `data/sito.json`): blu di Rete Popolare come base, azzurro di Forza Italia per gli accenti. Scrivendo `"bordeaux"` si torna alla versione originale. Se si cambia tema vanno aggiornati anche il colore della favicon (`assets/img/favicon.svg`) e l'immagine di condivisione, che si rigenera con `python3 tools/og.py` (modello in `tools/og.html`).
+Il sito usa il tema bordeaux (`"tema": "bordeaux"` in `data/sito.json`). Con `"blu"` si passa alla variante blu di Rete Popolare con accenti azzurro Forza Italia. `"fotoApertura": false` toglie la foto dall'apertura. Se si cambia tema vanno aggiornati anche il colore della favicon (`assets/img/favicon.svg`) e l'immagine di condivisione, che si rigenera con `python3 tools/og.py` (modello in `tools/og.html`).
 
 La fascia di campagna sotto l'apertura si accende con `"attiva": "si"` dentro `campagna`. Con `"colore": "azzurro"` diventa azzurra invece che bianca. Il simbolo di lista va in `assets/img/simbolo-lista.png` solo dopo il via libera del partito.
 

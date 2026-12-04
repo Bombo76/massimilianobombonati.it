@@ -299,7 +299,7 @@ def home(interventi, archivio):
     in_ev = next((i for i in interventi if i.get("evidenza", "").lower() == "si"), interventi[0] if interventi else None)
     altri = [i for i in interventi if i is not in_ev][:6]
     foto = ""
-    if (ROOT / "assets/img/ritratto-cerchio.webp").exists():
+    if SITO.get("fotoApertura", True) and (ROOT / "assets/img/ritratto-cerchio.webp").exists():
         foto = ('<picture class="hero__foto"><source srcset="/assets/img/ritratto-cerchio.webp" type="image/webp">'
                 '<img src="/assets/img/ritratto-cerchio.jpg" alt="Massimiliano Bombonati" width="640" height="640" fetchpriority="high"></picture>')
     camp = SITO.get("campagna", {})
