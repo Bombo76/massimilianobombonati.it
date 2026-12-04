@@ -371,12 +371,12 @@ a.q:hover,.q--link:hover{transform:translateY(-3px);box-shadow:var(--scaglia-h)}
 .sec .head{margin-bottom:clamp(22px,3vw,34px);align-items:flex-end}
 .sec .head .title{margin-bottom:0}
 .hero .display{margin-top:0}
-.btn{border-radius:3px;text-transform:none;letter-spacing:.01em;font-size:15px;padding:14px 22px}
+.btn{border-radius:10px;text-transform:none;letter-spacing:.01em;font-size:15px;padding:14px 22px}
 .btn--sm{font-size:13px;padding:10px 14px}
 .btn:hover{transform:none}
-.pill{border-radius:3px;letter-spacing:.08em}
+.pill{border-radius:6px;letter-spacing:.08em}
 .link{text-transform:none;letter-spacing:0;font-size:15px}
 .eyebrow{letter-spacing:.14em}
 a.q:hover,.q--link:hover{transform:none}
-.nav .btn{border-radius:3px}
+.nav .btn{border-radius:10px}
 .hero .display{margin-bottom:clamp(18px,2.4vw,28px)}
