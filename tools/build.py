@@ -316,8 +316,8 @@ def home(interventi, archivio):
     <p class="eyebrow">{e(a['eyebrow'])}</p>
     <h1 class="display"><span class="n">Massimiliano</span><span class="c">Bombonati</span></h1>
     <span class="bar" aria-hidden="true"></span>
-    <p class="hero__lead">{e(a['lead'])}</p>
     <p class="hero__role">{e(ruolo)}</p>
+    <p class="hero__lead">{e(a['lead'])}</p>
     <div class="hero__cta">
       <a class="btn btn--light" href="#interventi">Leggi gli interventi</a>
       <a class="btn btn--ghost" href="#video">{SEZ_VIDEO}</a>

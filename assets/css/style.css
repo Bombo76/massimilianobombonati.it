@@ -380,3 +380,4 @@ a.q:hover,.q--link:hover{transform:translateY(-3px);box-shadow:var(--scaglia-h)}
 a.q:hover,.q--link:hover{transform:none}
 .nav .btn{border-radius:10px}
 .hero .display{margin-bottom:clamp(18px,2.4vw,28px)}
+.hero__role{margin:0}.hero__lead{margin-top:14px}
